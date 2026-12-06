@@ -1,0 +1,1224 @@
+{
+ "generated_at": "2026-11-26 08:02",
+ "label": "Qwen3.5-9B",
+ "short": "9B",
+ "runs": [
+  {
+   "name": "R1",
+   "seed": 1,
+   "dir": "r1v2",
+   "completed": 99,
+   "unfinished": 1,
+   "crash": 0,
+   "correct": 21,
+   "answer_file": 0,
+   "acc": 21.0,
+   "lo": 14.2,
+   "hi": 30.0,
+   "cap": 18,
+   "empty": 17,
+   "turn_med": 162,
+   "tool_med": 167,
+   "wall_med": 30,
+   "wall_max": 66
+  },
+  {
+   "name": "R2",
+   "seed": 2,
+   "dir": "r2",
+   "completed": 100,
+   "unfinished": 0,
+   "crash": 0,
+   "correct": 23,
+   "answer_file": 0,
+   "acc": 23.0,
+   "lo": 15.8,
+   "hi": 32.2,
+   "cap": 18,
+   "empty": 19,
+   "turn_med": 164.5,
+   "tool_med": 171.0,
+   "wall_med": 32,
+   "wall_max": 142
+  }
+ ],
+ "ref": {
+  "name": "Lite 공개 궤적 (GPT-5.4 nano)",
+  "acc": 60.0,
+  "lo": 50.2,
+  "hi": 69.1
+ },
+ "cells": {
+  "both": 9,
+  "r1_only": 12,
+  "r2_only": 14,
+  "neither": 65
+ },
+ "flip": {
+  "judge": {
+   "n": 26,
+   "r1_only": 12,
+   "r2_only": 14,
+   "rate": 26.0,
+   "lo": 18.4,
+   "hi": 35.4,
+   "mcnemar_p": 0.845,
+   "sd": 3.6
+  },
+  "excl": {
+   "n": 25,
+   "r1_only": 12,
+   "r2_only": 13,
+   "rate": 25.0,
+   "lo": 17.5,
+   "hi": 34.3,
+   "mcnemar_p": 1.0,
+   "sd": 3.5
+  },
+  "judge_error": {
+   "873": "R2"
+  },
+  "indep": 34.3,
+  "same": 2.0
+ },
+ "nature": [
+  {
+   "end": "턴 상한에서 답 없이 끝남",
+   "n": 6,
+   "r1_lost": 3,
+   "r2_lost": 3
+  },
+  {
+   "end": "답 없이 끝냄",
+   "n": 8,
+   "r1_lost": 4,
+   "r2_lost": 4
+  },
+  {
+   "end": "다른 답을 냄",
+   "n": 11,
+   "r1_lost": 6,
+   "r2_lost": 5
+  }
+ ],
+ "flip_turns": {
+  "win_med": 79,
+  "lose_med": 214,
+  "win_fewer": 20,
+  "n": 25
+ },
+ "reach": {
+  "rows": [
+   {
+    "name": "R1 (시드 1)",
+    "n": 100,
+    "reach": 38,
+    "reach_ok": 21,
+    "noreach": 62,
+    "noreach_ok": 0
+   },
+   {
+    "name": "R2 (시드 2)",
+    "n": 100,
+    "reach": 39,
+    "reach_ok": 22,
+    "noreach": 61,
+    "noreach_ok": 1
+   }
+  ],
+  "pub": {
+   "name": "공개 Lite",
+   "n": 98,
+   "reach": 70,
+   "reach_ok": 57,
+   "noreach": 28,
+   "noreach_ok": 2
+  },
+  "n_pub": 98,
+  "by_runs": [
+   {
+    "k": 0,
+    "n": 45,
+    "lite_reach": 29,
+    "lite_ok": 24
+   },
+   {
+    "k": 1,
+    "n": 30,
+    "lite_reach": 22,
+    "lite_ok": 19
+   },
+   {
+    "k": 2,
+    "n": 23,
+    "lite_reach": 19,
+    "lite_ok": 16
+   }
+  ],
+  "flip": [
+   {
+    "win": "못 띄움",
+    "못 띄움": 1,
+    "일부": 0,
+    "전부": 0
+   },
+   {
+    "win": "일부",
+    "못 띄움": 5,
+    "일부": 4,
+    "전부": 0
+   },
+   {
+    "win": "전부",
+    "못 띄움": 14,
+    "일부": 0,
+    "전부": 1
+   }
+  ],
+  "pair": {
+   "both": 23,
+   "r1_only": 15,
+   "r2_only": 16,
+   "neither": 46
+  }
+ },
+ "turn_bins": [
+  {
+   "bin": "50 미만",
+   "r1_n": 11,
+   "r1_ok": 8,
+   "r2_n": 14,
+   "r2_ok": 9
+  },
+  {
+   "bin": "50–99",
+   "r1_n": 13,
+   "r1_ok": 5,
+   "r2_n": 15,
+   "r2_ok": 6
+  },
+  {
+   "bin": "100–199",
+   "r1_n": 37,
+   "r1_ok": 5,
+   "r2_n": 29,
+   "r2_ok": 3
+  },
+  {
+   "bin": "200–299",
+   "r1_n": 20,
+   "r1_ok": 3,
+   "r2_n": 24,
+   "r2_ok": 5
+  },
+  {
+   "bin": "300 이상",
+   "r1_n": 18,
+   "r1_ok": 0,
+   "r2_n": 18,
+   "r2_ok": 0
+  }
+ ],
+ "per_query": [
+  {
+   "qid": 3,
+   "r1": false,
+   "r1_turns": 204,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 124,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 25,
+   "r1": false,
+   "r1_turns": 269,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 91,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 59,
+   "r1": false,
+   "r1_turns": 302,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 279,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 69,
+   "r1": false,
+   "r1_turns": 116,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 196,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 106,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 121,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 107,
+   "r1": false,
+   "r1_turns": 165,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 239,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 125,
+   "r1": true,
+   "r1_turns": 5,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 34,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 134,
+   "r1": false,
+   "r1_turns": 280,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 250,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 161,
+   "r1": false,
+   "r1_turns": 133,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 251,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 166,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 169,
+   "r1": false,
+   "r1_turns": 297,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 167,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 175,
+   "r1": false,
+   "r1_turns": 162,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 216,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 177,
+   "r1": false,
+   "r1_turns": 55,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 65,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 190,
+   "r1": false,
+   "r1_turns": 23,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 53,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 215,
+   "r1": true,
+   "r1_turns": 183,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 237,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 239,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 218,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 240,
+   "r1": false,
+   "r1_turns": 209,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 209,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 242,
+   "r1": false,
+   "r1_turns": 228,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 126,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 249,
+   "r1": true,
+   "r1_turns": 26,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 303,
+   "r1": true,
+   "r1_turns": 56,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 40,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 308,
+   "r1": true,
+   "r1_turns": 34,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 310,
+   "r1": false,
+   "r1_turns": 107,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 134,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 314,
+   "r1": false,
+   "r1_turns": 181,
+   "r1_end": "답 없이 끝냄",
+   "r2": true,
+   "r2_turns": 51,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 335,
+   "r1": true,
+   "r1_turns": 152,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 252,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 337,
+   "r1": false,
+   "r1_turns": 64,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 280,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 370,
+   "r1": true,
+   "r1_turns": 261,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 213,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 377,
+   "r1": true,
+   "r1_turns": 79,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 201,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 405,
+   "r1": false,
+   "r1_turns": 102,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 65,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 409,
+   "r1": false,
+   "r1_turns": 58,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 115,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 411,
+   "r1": false,
+   "r1_turns": 140,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 216,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 421,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": true,
+   "r2_turns": 23,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 433,
+   "r1": false,
+   "r1_turns": 76,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 36,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 434,
+   "r1": false,
+   "r1_turns": 113,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 253,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 483,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 133,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 491,
+   "r1": false,
+   "r1_turns": 103,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 222,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 495,
+   "r1": true,
+   "r1_turns": 8,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 118,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 496,
+   "r1": false,
+   "r1_turns": 117,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 44,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 507,
+   "r1": false,
+   "r1_turns": 149,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 162,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 511,
+   "r1": false,
+   "r1_turns": 218,
+   "r1_end": "답 없이 끝냄",
+   "r2": true,
+   "r2_turns": 129,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 519,
+   "r1": true,
+   "r1_turns": 11,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 233,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 527,
+   "r1": true,
+   "r1_turns": 164,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 528,
+   "r1": false,
+   "r1_turns": 214,
+   "r1_end": "답 없이 끝냄",
+   "r2": true,
+   "r2_turns": 224,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 532,
+   "r1": false,
+   "r1_turns": 275,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 539,
+   "r1": false,
+   "r1_turns": 237,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 184,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 546,
+   "r1": false,
+   "r1_turns": 100,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 51,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 549,
+   "r1": false,
+   "r1_turns": 184,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 550,
+   "r1": false,
+   "r1_turns": 102,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 581,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 587,
+   "r1": true,
+   "r1_turns": 52,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 12,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 629,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 300,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 650,
+   "r1": false,
+   "r1_turns": 266,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 662,
+   "r1": false,
+   "r1_turns": 69,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 265,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 685,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 117,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 708,
+   "r1": true,
+   "r1_turns": 45,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 71,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 717,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 162,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 719,
+   "r1": false,
+   "r1_turns": 136,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 723,
+   "r1": false,
+   "r1_turns": 240,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 266,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 757,
+   "r1": false,
+   "r1_turns": 233,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 107,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 763,
+   "r1": true,
+   "r1_turns": 86,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 45,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 775,
+   "r1": false,
+   "r1_turns": 106,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 152,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 783,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 191,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 787,
+   "r1": false,
+   "r1_turns": 128,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 68,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 801,
+   "r1": true,
+   "r1_turns": 17,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 6,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 806,
+   "r1": false,
+   "r1_turns": 57,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 98,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 811,
+   "r1": true,
+   "r1_turns": 210,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 271,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 827,
+   "r1": false,
+   "r1_turns": 188,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 137,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 847,
+   "r1": false,
+   "r1_turns": 239,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 26,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 863,
+   "r1": false,
+   "r1_turns": 22,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 867,
+   "r1": false,
+   "r1_turns": 285,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 872,
+   "r1": true,
+   "r1_turns": 144,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 255,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 873,
+   "r1": false,
+   "r1_turns": null,
+   "r1_end": "미완",
+   "r2": true,
+   "r2_turns": 215,
+   "r2_end": "정답",
+   "judge_error": "R2"
+  },
+  {
+   "qid": 882,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 137,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 883,
+   "r1": false,
+   "r1_turns": 160,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 119,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 896,
+   "r1": true,
+   "r1_turns": 58,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 35,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 909,
+   "r1": false,
+   "r1_turns": 120,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 193,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 922,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 79,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 934,
+   "r1": false,
+   "r1_turns": 213,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 197,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1004,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 1019,
+   "r1": false,
+   "r1_turns": 154,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 116,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1026,
+   "r1": false,
+   "r1_turns": 163,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 1027,
+   "r1": false,
+   "r1_turns": 54,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 170,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1036,
+   "r1": false,
+   "r1_turns": 58,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 243,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1037,
+   "r1": false,
+   "r1_turns": 187,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 117,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1038,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": true,
+   "r2_turns": 97,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1044,
+   "r1": false,
+   "r1_turns": 199,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 1053,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": true,
+   "r2_turns": 59,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1077,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 1099,
+   "r1": false,
+   "r1_turns": 161,
+   "r1_end": "다른 답을 냄",
+   "r2": true,
+   "r2_turns": 33,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1119,
+   "r1": false,
+   "r1_turns": 49,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 125,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1147,
+   "r1": false,
+   "r1_turns": 159,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 122,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1163,
+   "r1": false,
+   "r1_turns": 187,
+   "r1_end": "답 없이 끝냄",
+   "r2": true,
+   "r2_turns": 54,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1184,
+   "r1": true,
+   "r1_turns": 255,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 194,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1187,
+   "r1": false,
+   "r1_turns": 124,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 46,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1193,
+   "r1": false,
+   "r1_turns": 256,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 71,
+   "r2_end": "답 없이 끝냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1195,
+   "r1": true,
+   "r1_turns": 4,
+   "r1_end": "정답",
+   "r2": false,
+   "r2_turns": 40,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1206,
+   "r1": false,
+   "r1_turns": 301,
+   "r1_end": "턴 상한에서 답 없이 끝남",
+   "r2": false,
+   "r2_turns": 301,
+   "r2_end": "턴 상한에서 답 없이 끝남",
+   "judge_error": ""
+  },
+  {
+   "qid": 1217,
+   "r1": false,
+   "r1_turns": 174,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 222,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1250,
+   "r1": true,
+   "r1_turns": 121,
+   "r1_end": "정답",
+   "r2": true,
+   "r2_turns": 17,
+   "r2_end": "정답",
+   "judge_error": ""
+  },
+  {
+   "qid": 1254,
+   "r1": false,
+   "r1_turns": 130,
+   "r1_end": "답 없이 끝냄",
+   "r2": false,
+   "r2_turns": 157,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  },
+  {
+   "qid": 1266,
+   "r1": false,
+   "r1_turns": 116,
+   "r1_end": "다른 답을 냄",
+   "r2": false,
+   "r2_turns": 82,
+   "r2_end": "다른 답을 냄",
+   "judge_error": ""
+  }
+ ]
+}

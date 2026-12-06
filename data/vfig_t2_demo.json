@@ -1,0 +1,127 @@
+{
+ "src": {
+  "generated": "2026-11-30T07:40:43+00:00",
+  "script": "_research/site/export_vfig_t2_demo.py",
+  "infer": "Exp 02 데모 8장(XunmeiLiu/VFIG-4B · 로그인 노드 A100 · 탐욕)",
+  "metrics": "RAIVNLab/VFig@4874af7 eval/eval_metrics_gemini_gpt_white.py 와 같은 계산",
+  "judge": null
+ },
+ "demo": true,
+ "pool": 397,
+ "paper": {
+  "ssim": 77.6,
+  "lpips": 21.6,
+  "visim": 95.6,
+  "gemini": 78.2,
+  "gpt": 87.5,
+  "clean": 85.6,
+  "render": 95.2
+ },
+ "n": 8,
+ "items": [
+  {
+   "id": "그림 1",
+   "gt": "demo/vfig/00_orig.png",
+   "pred": "demo/vfig/00_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.7958834846086681,
+   "lpips": 0.14786574244499207,
+   "clip": 0.9223331212997437,
+   "dino": 0.9614219665527344,
+   "siglip": 0.9906678199768066,
+   "visim": 0.9581409692764282,
+   "judge": null
+  },
+  {
+   "id": "그림 2",
+   "gt": "demo/vfig/01_orig.png",
+   "pred": "demo/vfig/01_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.7207279910891372,
+   "lpips": 0.22725391387939453,
+   "clip": 0.9713637232780457,
+   "dino": 0.912021279335022,
+   "siglip": 0.9805855751037598,
+   "visim": 0.9546568592389425,
+   "judge": null
+  },
+  {
+   "id": "그림 3",
+   "gt": "demo/vfig/02_orig.png",
+   "pred": "demo/vfig/02_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.7035377679276363,
+   "lpips": 0.28808122873306274,
+   "clip": 0.9461928009986877,
+   "dino": 0.8931533098220825,
+   "siglip": 0.9855592250823975,
+   "visim": 0.9416351119677225,
+   "judge": null
+  },
+  {
+   "id": "그림 4",
+   "gt": "demo/vfig/03_orig.png",
+   "pred": "demo/vfig/03_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.6363166971506146,
+   "lpips": 0.5531085133552551,
+   "clip": 0.9287832975387573,
+   "dino": 0.8761467337608337,
+   "siglip": 0.9783387184143066,
+   "visim": 0.9277562499046326,
+   "judge": null
+  },
+  {
+   "id": "그림 5",
+   "gt": "demo/vfig/04_orig.png",
+   "pred": "demo/vfig/04_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.8241691927851109,
+   "lpips": 0.27736613154411316,
+   "clip": 0.8797829747200012,
+   "dino": 0.8344507217407227,
+   "siglip": 0.9676466584205627,
+   "visim": 0.8939601182937622,
+   "judge": null
+  },
+  {
+   "id": "그림 6",
+   "gt": "demo/vfig/05_orig.png",
+   "pred": "demo/vfig/05_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.5928973190102323,
+   "lpips": 0.27567872405052185,
+   "clip": 0.9385519027709961,
+   "dino": 0.7626855969429016,
+   "siglip": 0.972649872303009,
+   "visim": 0.8912957906723022,
+   "judge": null
+  },
+  {
+   "id": "그림 7",
+   "gt": "demo/vfig/06_orig.png",
+   "pred": "demo/vfig/06_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.7609589151655993,
+   "lpips": 0.35867878794670105,
+   "clip": 0.8333256840705872,
+   "dino": 0.784327507019043,
+   "siglip": 0.9611588716506958,
+   "visim": 0.859604020913442,
+   "judge": null
+  },
+  {
+   "id": "그림 8",
+   "gt": "demo/vfig/07_orig.png",
+   "pred": "demo/vfig/07_vfig4b.svg",
+   "render_ok": true,
+   "ssim": 0.6561566575388592,
+   "lpips": 0.2699277102947235,
+   "clip": 0.8671858906745911,
+   "dino": 0.836985170841217,
+   "siglip": 0.9685646295547485,
+   "visim": 0.8909118970235189,
+   "judge": null
+  }
+ ]
+}

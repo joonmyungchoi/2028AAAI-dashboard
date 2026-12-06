@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 220" width="850" height="220">
+  <defs>
+    <!-- Arrowhead Marker -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: black; }
+    .label { font-size: 14px; }
+    .box-text { font-size: 13px; text-anchor: middle; }
+    .arrow-line { stroke: black; stroke-width: 2; marker-end: url(#arrowhead); }
+    .shape-stroke { stroke: black; stroke-width: 2; fill: white; }
+  </style>
+
+  <!-- 1. Input Example (Document Icon) -->
+  <g transform="translate(50, 50)">
+    <!-- Document Body -->
+    <rect x="0" y="0" width="60" height="80" fill="white" stroke="black" stroke-width="3" />
+    <!-- Folded Corner -->
+    <path d="M 60 0 L 70 10 L 60 20 Z" fill="white" stroke="black" stroke-width="3" />
+    <!-- File Tag -->
+    <rect x="10" y="60" width="80" height="30" rx="5" fill="black" />
+    <text x="50" y="80" font-size="16" fill="white" text-anchor="middle" font-weight="bold">EXE</text>
+    <!-- Label -->
+    <text x="0" y="115" class="label">Input Example</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="130" y1="110" x2="210" y2="110" class="arrow-line" />
+
+  <!-- 2. Process Box 1 -->
+  <g transform="translate(220, 55)">
+    <!-- Curved Shape -->
+    <path d="M 0 0 Q 20 0 30 10 T 60 10 Q 90 10 110 10 T 140 10 Q 170 10 180 20 L 180 80 Q 170 90 140 90 T 110 90 Q 90 90 60 90 T 30 90 Q 20 90 0 80 Z" class="shape-stroke" />
+    <text x="90" y="45" class="box-text">Binary to</text>
+    <text x="90" y="65" class="box-text">8 bit vector</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <line x1="380" y1="110" x2="430" y2="110" class="arrow-line" />
+
+  <!-- 3. Process Box 2 -->
+  <g transform="translate(440, 55)">
+    <!-- Curved Shape -->
+    <path d="M 0 0 Q 20 0 30 10 T 60 10 Q 90 10 110 10 T 140 10 Q 170 10 180 20 L 180 80 Q 170 90 140 90 T 110 90 Q 90 90 60 90 T 30 90 Q 20 90 0 80 Z" class="shape-stroke" />
+    <text x="90" y="30" class="box-text">8 bit vector</text>
+    <text x="90" y="48" class="box-text">to</text>
+    <text x="90" y="66" class="box-text">grayscale</text>
+    <text x="90" y="84" class="box-text">image</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <line x1="600" y1="110" x2="650" y2="110" class="arrow-line" />
+
+  <!-- 4. Output Image -->
+  <g transform="translate(660, 85)">
+    <!-- Top Section (Gray) -->
+    <rect x="0" y="0" width="120" height="30" fill="#666666" />
+    <!-- Bottom Section (Black) -->
+    <rect x="0" y="30" width="120" height="50" fill="black" />
+  </g>
+
+</svg>

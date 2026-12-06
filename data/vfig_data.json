@@ -1,0 +1,246 @@
+{
+ "k": 4,
+ "seed": 0,
+ "types": [
+  {
+   "id": "arxiv",
+   "name": "복잡한 도식 — arXiv 논문 그림",
+   "use": "학습",
+   "source": "VFIG-Data-Complex-Diagrams (arxiv_new)",
+   "n": 44837,
+   "paper": "60.0k(두 원천 합 · 표 1)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/arxiv_0.png",
+     "w": 1250,
+     "h": 350
+    },
+    {
+     "src": "demo/vfig_data/arxiv_1.png",
+     "w": 1150,
+     "h": 480
+    },
+    {
+     "src": "demo/vfig_data/arxiv_2.png",
+     "w": 600,
+     "h": 600
+    },
+    {
+     "src": "demo/vfig_data/arxiv_3.png",
+     "w": 1000,
+     "h": 450
+    }
+   ]
+  },
+  {
+   "id": "arxiv_p2f",
+   "name": "복잡한 도식 — Paper2Fig 그림",
+   "use": "학습",
+   "source": "VFIG-Data-Complex-Diagrams (paper2fig)",
+   "n": 15196,
+   "paper": "60.0k(두 원천 합 · 표 1)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/arxiv_p2f_0.png",
+     "w": 1000,
+     "h": 450
+    },
+    {
+     "src": "demo/vfig_data/arxiv_p2f_1.png",
+     "w": 1200,
+     "h": 400
+    },
+    {
+     "src": "demo/vfig_data/arxiv_p2f_2.png",
+     "w": 1200,
+     "h": 500
+    },
+    {
+     "src": "demo/vfig_data/arxiv_p2f_3.png",
+     "w": 800,
+     "h": 350
+    }
+   ]
+  },
+  {
+   "id": "synthetic_svg",
+   "name": "도형·화살표 합성 도식",
+   "use": "학습",
+   "source": "VFIG-Data-Shapes-and-Arrows (템플릿 19종으로 SVG 직접 합성)",
+   "n": 6545,
+   "paper": "6.5k(표 1)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/synthetic_svg_0.png",
+     "w": 800,
+     "h": 600
+    },
+    {
+     "src": "demo/vfig_data/synthetic_svg_1.png",
+     "w": 800,
+     "h": 600
+    },
+    {
+     "src": "demo/vfig_data/synthetic_svg_2.png",
+     "w": 800,
+     "h": 600
+    },
+    {
+     "src": "demo/vfig_data/synthetic_svg_3.png",
+     "w": 800,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "id": "starvector",
+   "name": "학술 도식 — SVG-Diagrams",
+   "use": "학습",
+   "source": "starvector/svg-diagrams 학습 분할",
+   "n": 25124,
+   "paper": "27.6k(표 1)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/starvector_0.png",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "src": "demo/vfig_data/starvector_1.png",
+     "w": 1335,
+     "h": 787
+    },
+    {
+     "src": "demo/vfig_data/starvector_2.png",
+     "w": 480,
+     "h": 140
+    },
+    {
+     "src": "demo/vfig_data/starvector_3.png",
+     "w": 252,
+     "h": 283
+    }
+   ]
+  },
+  {
+   "id": "vfig_bench_400",
+   "name": "VFIG-Bench",
+   "use": "평가",
+   "source": "VFIG-Bench (arXiv 그림 · 정답 SVG 렌더)",
+   "n": 397,
+   "paper": "400(§5.1 · 렌더 397)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/vfig_bench_400_0.png",
+     "w": 500,
+     "h": 450
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_400_1.png",
+     "w": 850,
+     "h": 420
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_400_2.png",
+     "w": 850,
+     "h": 220
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_400_3.png",
+     "w": 1200,
+     "h": 500
+    }
+   ]
+  },
+  {
+   "id": "molmo2_diagram_val500",
+   "name": "Molmo2-Diagram",
+   "use": "평가",
+   "source": "Molmo2-SynMultiImageQA diagram 검증 분할",
+   "n": 500,
+   "paper": "499(평가 코드)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/molmo2_diagram_val500_0.png",
+     "w": 2066,
+     "h": 1546
+    },
+    {
+     "src": "demo/vfig_data/molmo2_diagram_val500_1.png",
+     "w": 1568,
+     "h": 1296
+    },
+    {
+     "src": "demo/vfig_data/molmo2_diagram_val500_2.png",
+     "w": 2352,
+     "h": 876
+    },
+    {
+     "src": "demo/vfig_data/molmo2_diagram_val500_3.png",
+     "w": 1809,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "id": "svg_diagrams_test_474",
+   "name": "SVG-Diagrams 테스트",
+   "use": "평가",
+   "source": "starvector/svg-diagrams 테스트 분할",
+   "n": 440,
+   "paper": "474(§5.1 · 렌더 440)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/svg_diagrams_test_474_0.png",
+     "w": 23,
+     "h": 23
+    },
+    {
+     "src": "demo/vfig_data/svg_diagrams_test_474_1.png",
+     "w": 500,
+     "h": 420
+    },
+    {
+     "src": "demo/vfig_data/svg_diagrams_test_474_2.png",
+     "w": 800,
+     "h": 832
+    },
+    {
+     "src": "demo/vfig_data/svg_diagrams_test_474_3.png",
+     "w": 640,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "id": "vfig_bench_ood_198",
+   "name": "VFIG-Bench-OOD",
+   "use": "평가",
+   "source": "인용 상위 arXiv 논문 그림(2023~2024 · 학습과 겹치지 않음)",
+   "n": 198,
+   "paper": "198(§5.1)",
+   "samples": [
+    {
+     "src": "demo/vfig_data/vfig_bench_ood_198_0.png",
+     "w": 1202,
+     "h": 350
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_ood_198_1.png",
+     "w": 717,
+     "h": 1248
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_ood_198_2.png",
+     "w": 1093,
+     "h": 405
+    },
+    {
+     "src": "demo/vfig_data/vfig_bench_ood_198_3.png",
+     "w": 1222,
+     "h": 700
+    }
+   ]
+  }
+ ]
+}

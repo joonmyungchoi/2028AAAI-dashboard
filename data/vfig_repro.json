@@ -1,0 +1,25 @@
+{
+ "set": "vfig_bench_400",
+ "n_ref": 397,
+ "infer_done": 397,
+ "infer_svg": 397,
+ "infer_hit_max": 23,
+ "paper": {
+  "ssim": 77.6,
+  "lpips": 21.6,
+  "visim": 95.6,
+  "gemini": 78.2,
+  "gpt": 87.5,
+  "clean": 85.6,
+  "render": 95.2
+ },
+ "ours": {
+  "ssim": 77.9,
+  "lpips": 23.4,
+  "visim": 95.2,
+  "render": 93.2,
+  "n_eval": 397,
+  "n_render": 370,
+  "clean": 81.9
+ }
+}

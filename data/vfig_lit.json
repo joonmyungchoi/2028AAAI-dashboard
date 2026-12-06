@@ -1,0 +1,1092 @@
+{
+ "src": "_research/02_vfig_reproduce/lit/{papers,benchmarks,directions}.json · 정리 엑셀 lit/lit_survey.xlsx",
+ "tags": {
+  "M": "모델 내부(구조·SVG 토큰화·디코딩)",
+  "D": "데이터",
+  "R": "강화학습·렌더 보상",
+  "B": "벤치·평가",
+  "O": "기타(최적화 기반 고전 방법·에이전트·편집)"
+ },
+ "benchmarks": [
+  {
+   "name": "SVG-Bench (SVG-Stack / -Fonts / -Icons / -Emoji / -Diagrams / *_sim / SVG-FIGR)",
+   "arxiv_id": "2312.11556",
+   "domain": "general/font/icon/emoji/diagram",
+   "test_samples": "SVG-Stack 5.7k, Fonts 4.8k, Icons 2.4k, Emoji 668, Diagrams 472 (VFIG는 474로 사용), FIGR 3k",
+   "metrics": [
+    "MSE",
+    "SSIM",
+    "LPIPS",
+    "DinoScore",
+    "token length"
+   ],
+   "reported_by": [
+    "2312.11556",
+    "2505.20793",
+    "2602.02820",
+    "2607.27699",
+    "2605.24398",
+    "2603.24575",
+    "2609.34587",
+    "2510.11341"
+   ],
+   "note": "가장 오래 쓰인 image→SVG 학습·평가 묶음. RLRF는 SVG-Stack-Hard(500), RefineSVG는 SVG-Stack-1K 부분집합을 자체 구성",
+   "n_reported": 8
+  },
+  {
+   "name": "MMSVG-Bench (Icon / Illustration / Character)",
+   "arxiv_id": "2504.06263",
+   "domain": "icon/illustration/character",
+   "test_samples": "Text-to-SVG 150 prompts × Icon·Illustration; Image-to-SVG 참조 이미지는 GPT-4o 생성 (Compositional SVG 2609.14657은 I2SVG 300 샘플로 사용)",
+   "metrics": [
+    "DINO",
+    "SSIM",
+    "LPIPS",
+    "MSE",
+    "# tokens"
+   ],
+   "reported_by": [
+    "2504.06263",
+    "2604.20730",
+    "2609.14657",
+    "2609.34587",
+    "2611.23807",
+    "2605.24398",
+    "2607.27699"
+   ],
+   "note": "2025–26 image→SVG 논문의 사실상 표준 비교 벤치",
+   "n_reported": 7
+  },
+  {
+   "name": "SArena (Icon / Illustration / Chemistry / Animation)",
+   "arxiv_id": "2510.11341",
+   "domain": "icon/illustration/chemistry/animation",
+   "test_samples": "총 31k(이해·편집·생성 포함); Icon ≈6,000 (DuetSVG 6,000 / Sightline 6,013), Illustration 2,001",
+   "metrics": [
+    "DINO",
+    "SSIM",
+    "LPIPS",
+    "PSNR"
+   ],
+   "reported_by": [
+    "2510.11341",
+    "2512.10894",
+    "2603.16189",
+    "2605.24398",
+    "2611.23807"
+   ],
+   "note": "렌더 실패 시 검은 이미지로 대체해 페널티",
+   "n_reported": 5
+  },
+  {
+   "name": "UniSVG benchmark",
+   "arxiv_id": "2508.07766",
+   "domain": "icon",
+   "test_samples": "ISVGEN 1,000 / TSVGEN 1,000 / SVGUN 1,350 (논문 내 합계 2,850과 불일치)",
+   "metrics": [
+    "SSIM",
+    "LPIPS",
+    "CLIP",
+    "weighted final score"
+   ],
+   "reported_by": [
+    "2508.07766",
+    "2510.11341",
+    "2511.00391",
+    "2603.13224",
+    "2606.31732"
+   ],
+   "note": "범용 이미지→코드 RL 논문(VinciCoder·Visual-ERM·UniCoder)이 SVG 과제 평가에 채택",
+   "n_reported": 5
+  },
+  {
+   "name": "SVGenius",
+   "arxiv_id": "2506.03139",
+   "domain": "icon (24 domains)",
+   "test_samples": "2,377 queries / 8 task categories, 300 SVG (Easy·Medium·Hard 각 100)",
+   "metrics": [
+    "LPIPS",
+    "SSIM",
+    "DINO",
+    "MSE",
+    "PSS",
+    "(T2SVG) HPS·Aesthetic·CLIP"
+   ],
+   "reported_by": [
+    "2506.03139",
+    "2605.24398"
+   ],
+   "note": "복잡도 계층화",
+   "n_reported": 2
+  },
+  {
+   "name": "VFIG-Bench / VFIG-Bench-OOD",
+   "arxiv_id": "2603.24575",
+   "domain": "diagram (scientific figures)",
+   "test_samples": "392 / 198",
+   "metrics": [
+    "SSIM",
+    "LPIPS",
+    "ViSim",
+    "VLM-judge (Gemini/GPT)",
+    "cleanliness",
+    "render rate",
+    "human Elo"
+   ],
+   "reported_by": [
+    "2603.24575"
+   ],
+   "note": "구조(연결·배치) 인지 평가를 내세운 다이어그램 전용 벤치",
+   "n_reported": 1
+  },
+  {
+   "name": "Molmo2-Diagram (held-out)",
+   "arxiv_id": "2601.10611",
+   "domain": "diagram (synthetic)",
+   "test_samples": "500 (VFIG 기준)",
+   "metrics": [
+    "VFIG 프로토콜과 동일"
+   ],
+   "reported_by": [
+    "2603.24575"
+   ],
+   "note": "원 논문(Molmo2, Christopher Clark 2026)은 범용 VLM 논문, SVG 벤치로는 VFIG가 재구성",
+   "n_reported": 1
+  },
+  {
+   "name": "VCode",
+   "arxiv_id": "2511.02778",
+   "domain": "general images (MM-Vet/MMMU/CV-Bench)",
+   "test_samples": "464",
+   "metrics": [
+    "CodeVQA",
+    "SigLIP",
+    "token length"
+   ],
+   "reported_by": [
+    "2511.02778"
+   ],
+   "note": "픽셀 충실도 대신 렌더 결과로 QA를 풀 수 있는지(기호적 충실도)",
+   "n_reported": 1
+  },
+  {
+   "name": "WildSVG (Natural / Synthetic)",
+   "arxiv_id": "2602.21416",
+   "domain": "logo in natural images",
+   "test_samples": "227 / 99",
+   "metrics": [
+    "L2",
+    "SSIM",
+    "LPIPS",
+    "DINO",
+    "token length diff",
+    "primitive diversity"
+   ],
+   "reported_by": [
+    "2602.21416"
+   ],
+   "note": "실환경 잡음·배경 속 SVG 추출",
+   "n_reported": 1
+  },
+  {
+   "name": "VectorGym (VG-Sketch / VG-Edit / VG-Text / VG-Cap)",
+   "arxiv_id": "2603.29852",
+   "domain": "general (SVG-Stack 기반, 전문가 주석)",
+   "test_samples": "과제당 300",
+   "metrics": [
+    "MSE",
+    "LPIPS",
+    "DINO",
+    "CLIP",
+    "VLM-as-a-Judge"
+   ],
+   "reported_by": [
+    "2603.29852"
+   ],
+   "note": "Sketch2SVG는 이미지 입력",
+   "n_reported": 1
+  },
+  {
+   "name": "Slide2SVG",
+   "arxiv_id": "2511.13478",
+   "domain": "slides",
+   "test_samples": "225",
+   "metrics": [
+    "bbox mIoU",
+    "OCR acc",
+    "MSE",
+    "CLIP",
+    "LPIPS",
+    "Elo"
+   ],
+   "reported_by": [
+    "2511.13478"
+   ],
+   "note": "",
+   "n_reported": 1
+  },
+  {
+   "name": "Semantic SVG Benchmark",
+   "arxiv_id": "2609.14657",
+   "domain": "icon/illustration/emoji",
+   "test_samples": "203",
+   "metrics": [
+    "Semantic R/P/F1",
+    "PERE"
+   ],
+   "reported_by": [
+    "2609.14657"
+   ],
+   "note": "그룹 구조·편집성 평가",
+   "n_reported": 1
+  },
+  {
+   "name": "Beagle+ / VisAnatomy",
+   "arxiv_id": "2608.26544",
+   "domain": "chart",
+   "test_samples": "세부 수 미확인 (학습 33K)",
+   "metrics": [
+    "PSNR",
+    "SSIM",
+    "LPIPS",
+    "fg IoU",
+    "edge consistency"
+   ],
+   "reported_by": [
+    "2608.26544"
+   ],
+   "note": "VisAnatomy 원 논문은 2410.12268",
+   "n_reported": 1
+  },
+  {
+   "name": "VGBench (참고: text→VG 전용)",
+   "arxiv_id": "2407.10972",
+   "domain": "SVG/TikZ/Graphviz",
+   "test_samples": "생성 5,845 (SVG 2,000)",
+   "metrics": [
+    "CLIP score",
+    "FID"
+   ],
+   "reported_by": [],
+   "note": "입력이 텍스트 캡션뿐이라 image→SVG 평가엔 미사용. 논문은 excluded",
+   "n_reported": 0
+  }
+ ],
+ "papers": [
+  {
+   "arxiv_id": "2007.11301",
+   "title": "DeepSVG: A Hierarchical Generative Network for Vector Graphics Animation",
+   "first_author": "Alexandre Carlier",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "direction_tags": [
+    "M",
+    "D"
+   ],
+   "domain": "icon",
+   "key_metrics": [
+    "reconstruction (세부 미확인)"
+   ],
+   "headline_claim": "형상과 명령을 계층적으로 분리한 비자기회귀 SVG 아이콘 생성·보간 네트워크와 대규모 아이콘 데이터셋 공개",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "N/A (no arXiv) — https://people.csail.mit.edu/tzumao/diffvg",
+   "title": "Differentiable Vector Graphics Rasterization for Editing and Learning (DiffVG)",
+   "first_author": "Tzu-Mao Li",
+   "year": 2020,
+   "venue": "SIGGRAPH Asia 2020 (ACM TOG 39(6))",
+   "direction_tags": [
+    "O"
+   ],
+   "domain": "general",
+   "key_metrics": [
+    "image-space loss"
+   ],
+   "headline_claim": "벡터 래스터화를 미분 가능하게 만들어 래스터 손실로 벡터 파라미터를 최적화",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2102.02798",
+   "title": "Im2Vec: Synthesizing Vector Graphics without Vector Supervision",
+   "first_author": "Pradyumna Reddy",
+   "year": 2021,
+   "venue": "CVPR 2021",
+   "direction_tags": [
+    "O",
+    "M"
+   ],
+   "domain": "emoji/font/icon",
+   "key_metrics": [
+    "reconstruction (세부 미확인)"
+   ],
+   "headline_claim": "벡터 감독 없이 래스터 이미지만으로 학습하는 벡터 그래픽 생성기(DiffVG 활용)",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2206.04655",
+   "title": "Towards Layer-wise Image Vectorization (LIVE)",
+   "first_author": "Xu Ma",
+   "year": 2022,
+   "venue": "CVPR 2022 (Oral)",
+   "direction_tags": [
+    "O"
+   ],
+   "domain": "emoji/icon/general",
+   "key_metrics": [
+    "(세부 미확인)"
+   ],
+   "headline_claim": "경로를 점진적으로 추가·최적화해 레이어 구조가 있는 compact SVG 생성",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2311.15543",
+   "title": "Beyond Pixels: Exploring Human-Readable SVG Generation for Simple Images with Vision Language Models",
+   "first_author": "Tong Zhang",
+   "year": 2023,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "O"
+   ],
+   "domain": "simple images",
+   "key_metrics": [
+    "LLM reasoning task accuracy",
+    "human readability survey"
+   ],
+   "headline_claim": "정확하면서 사람이 읽기 쉬운 단순 SVG를 생성하는 S2VG2 제안",
+   "reliability": "낮음",
+   "code": false
+  },
+  {
+   "arxiv_id": "2312.11556",
+   "title": "StarVector: Generating Scalable Vector Graphics Code from Images and Text",
+   "first_author": "Juan A. Rodriguez",
+   "year": 2023,
+   "venue": "CVPR 2025",
+   "direction_tags": [
+    "M",
+    "D",
+    "B"
+   ],
+   "domain": "icon/emoji/font/diagram/general",
+   "key_metrics": [
+    "MSE",
+    "SSIM",
+    "LPIPS",
+    "DinoScore",
+    "token length"
+   ],
+   "headline_claim": "이미지 의미를 이해해 SVG primitive를 직접 쓰는 멀티모달 LLM, 2M SVG-Stack과 SVG-Bench 공개",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2406.09794",
+   "title": "SuperSVG: Superpixel-based Scalable Vector Graphics Synthesis",
+   "first_author": "Teng Hu",
+   "year": 2024,
+   "venue": "CVPR 2024",
+   "direction_tags": [
+    "O",
+    "M"
+   ],
+   "domain": "general (natural images)/emoji",
+   "key_metrics": [
+    "MSE",
+    "PSNR",
+    "LPIPS",
+    "SSIM"
+   ],
+   "headline_claim": "슈퍼픽셀 분해 + 2단계 self-training으로 빠르고 정확한 벡터화",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2412.11102",
+   "title": "Empowering LLMs to Understand and Generate Complex Vector Graphics (LLM4SVG)",
+   "first_author": "Ximing Xing",
+   "year": 2024,
+   "venue": "CVPR 2025",
+   "direction_tags": [
+    "M",
+    "D"
+   ],
+   "domain": "general (human-designed SVG)",
+   "key_metrics": [
+    "FID",
+    "CLIPScore",
+    "Aesthetic",
+    "HPS",
+    "avg tokens"
+   ],
+   "headline_claim": "학습 가능한 SVG 의미 토큰과 250k SVG·580k instruction의 SVGX-SFT로 LLM의 SVG 이해·생성 향상",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2504.06263",
+   "title": "OmniSVG: A Unified Scalable Vector Graphics Generation Model",
+   "first_author": "Yiying Yang",
+   "year": 2025,
+   "venue": "NeurIPS 2025",
+   "direction_tags": [
+    "M",
+    "D",
+    "B"
+   ],
+   "domain": "icon/illustration/character",
+   "key_metrics": [
+    "DINO",
+    "SSIM",
+    "LPIPS",
+    "MSE",
+    "# tokens",
+    "(text) FID·CLIP·Aesthetic·HPS"
+   ],
+   "headline_claim": "VLM 위에서 SVG 명령·좌표를 이산 토큰으로 파라미터화, MMSVG-2M(2M)과 평가 프로토콜 공개",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2505.20793",
+   "title": "Rendering-Aware Reinforcement Learning for Vector Graphics Generation (RLRF)",
+   "first_author": "Juan A. Rodriguez",
+   "year": 2025,
+   "venue": "NeurIPS 2025",
+   "direction_tags": [
+    "R"
+   ],
+   "domain": "general/emoji/font/icon",
+   "key_metrics": [
+    "MSE",
+    "SSIM",
+    "DINO",
+    "LPIPS",
+    "code efficiency"
+   ],
+   "headline_claim": "SVG 롤아웃을 렌더해 원본과 비교한 보상(L2·DreamSim·길이)으로 GRPO, SFT 대비 큰 향상",
+   "reliability": "높음",
+   "code": false
+  },
+  {
+   "arxiv_id": "2505.23740",
+   "title": "LayerPeeler: Autoregressive Peeling for Layer-wise Image Vectorization",
+   "first_author": "Ronghuan Wu",
+   "year": 2025,
+   "venue": "SIGGRAPH Asia 2025",
+   "direction_tags": [
+    "O",
+    "D"
+   ],
+   "domain": "icon/sticker",
+   "key_metrics": [
+    "Path Semantics",
+    "Path Irregularity",
+    "MSE",
+    "LPIPS",
+    "user study"
+   ],
+   "headline_claim": "VLM 레이어 그래프 + 확산 기반 레이어 제거로 가려진 영역까지 완전한 경로 생성",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2506.03139",
+   "title": "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation",
+   "first_author": "Siqi Chen",
+   "year": 2025,
+   "venue": "ACM MM 2025",
+   "direction_tags": [
+    "B"
+   ],
+   "domain": "icon (24 application domains)",
+   "key_metrics": [
+    "(I2SVG) LPIPS·SSIM·DINO·MSE·PSS",
+    "(T2SVG) HPS·Aesthetic·CLIP·rCLIP"
+   ],
+   "headline_claim": "복잡도 계층화된 이해·편집·생성 벤치마크, 복잡도가 오를수록 모든 모델 성능 저하",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2508.07766",
+   "title": "UniSVG: A Unified Dataset for Vector Graphic Understanding and Generation with Multimodal Large Language Models",
+   "first_author": "Jinke Li",
+   "year": 2025,
+   "venue": "ACM MM 2025 (Dataset Track)",
+   "direction_tags": [
+    "D",
+    "B"
+   ],
+   "domain": "icon",
+   "key_metrics": [
+    "SSIM",
+    "LPIPS",
+    "CLIP",
+    "weighted final score"
+   ],
+   "headline_claim": "525k 항목의 SVG 이해·생성 통합 데이터셋, 학습 시 오픈 MLLM이 GPT-4V를 상회",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2510.11341",
+   "title": "InternSVG: Towards Unified SVG Tasks with Multimodal Large Language Models",
+   "first_author": "Haomin Wang",
+   "year": 2025,
+   "venue": "ICLR 2026",
+   "direction_tags": [
+    "D",
+    "B",
+    "M"
+   ],
+   "domain": "icon/illustration/chemistry/animation",
+   "key_metrics": [
+    "DINO",
+    "SSIM",
+    "LPIPS",
+    "PSNR"
+   ],
+   "headline_claim": "16M 규모 SAgoge + SArena 벤치 + SVG 특수 토큰·2단계 학습의 통합 MLLM",
+   "reliability": "높음",
+   "code": true
+  },
+  {
+   "arxiv_id": "2511.00391",
+   "title": "VinciCoder: Unifying Multimodal Code Generation via Coarse-to-fine Visual Reinforcement Learning",
+   "first_author": "Xuanle Zhao",
+   "year": 2025,
+   "venue": "EMNLP 2026 (Main)",
+   "direction_tags": [
+    "R",
+    "D"
+   ],
+   "domain": "chart/table/SVG/web 등 범용",
+   "key_metrics": [
+    "SSIM",
+    "LPIPS",
+    "CLIP",
+    "Score"
+   ],
+   "headline_claim": "1.3M SFT + 다중 스케일 패치 시각 유사도 보상(ViRL)으로 범용 이미지→코드 모델",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2511.02778",
+   "title": "VCode: a Multimodal Coding Benchmark with SVG as Symbolic Visual Representation",
+   "first_author": "Kevin Qinghong Lin",
+   "year": 2025,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "B",
+    "O"
+   ],
+   "domain": "general (MM-Vet/MMMU/CV-Bench images)",
+   "key_metrics": [
+    "CodeVQA",
+    "SigLIP similarity",
+    "token length"
+   ],
+   "headline_claim": "렌더된 SVG 위에서 QA를 풀게 해 기호적 충실도를 재는 벤치, 에이전트 VCoder 제안",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2511.13478",
+   "title": "Semantic Document Derendering: SVG Reconstruction via Vision-Language Modeling (SliDer)",
+   "first_author": "Adam Hazimeh",
+   "year": 2025,
+   "venue": "AAAI (S2 표기, 연도 미확인)",
+   "direction_tags": [
+    "D",
+    "O"
+   ],
+   "domain": "slides/documents",
+   "key_metrics": [
+    "bbox mIoU",
+    "OCR accuracy",
+    "MSE",
+    "CLIP",
+    "LPIPS",
+    "Elo"
+   ],
+   "headline_claim": "슬라이드 이미지를 요소 검출·속성 추출 후 반복 정제로 편집 가능한 SVG로 복원",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2512.10894",
+   "title": "DuetSVG: Unified Multimodal SVG Generation with Internal Visual Guidance",
+   "first_author": "Peiying Zhang",
+   "year": 2025,
+   "venue": "CVPR (S2 표기, 연도 미확인)",
+   "direction_tags": [
+    "M"
+   ],
+   "domain": "icon/general",
+   "key_metrics": [
+    "DINO",
+    "SSIM",
+    "PSNR",
+    "LPIPS",
+    "Path Semantics",
+    "(text) FID·CLIP·Aesthetic"
+   ],
+   "headline_claim": "이미지 토큰과 SVG 토큰을 함께 생성하고 자체 시각 예측을 test-time 가이드로 사용",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2602.02820",
+   "title": "From Tokens to Numbers: Continuous Number Modeling for SVG Generation (CNM)",
+   "first_author": "Michael Ogezi",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "M",
+    "R"
+   ],
+   "domain": "general",
+   "key_metrics": [
+    "SSIM",
+    "LPIPS",
+    "DINOv2",
+    "√MSE",
+    "sequence length",
+    "validity"
+   ],
+   "headline_claim": "숫자를 이산 토큰 대신 연속값으로 모델링해 학습 30% 이상 가속, GRPO 지각 보상",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2602.21416",
+   "title": "WildSVG: Towards Reliable SVG Generation Under Real-Word Conditions",
+   "first_author": "Marco Terral",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "B"
+   ],
+   "domain": "logo",
+   "key_metrics": [
+    "L2",
+    "SSIM",
+    "LPIPS",
+    "DINO",
+    "token length diff",
+    "primitive diversity"
+   ],
+   "headline_claim": "실사진 속 로고를 SVG로 추출하는 과제·벤치 제안, 현 모델이 실환경에서 크게 미달",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2603.13224",
+   "title": "Visual-ERM: Reward Modeling for Visual Equivalence",
+   "first_author": "Ziyu Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "R",
+    "B"
+   ],
+   "domain": "chart/table/SVG",
+   "key_metrics": [
+    "SSIM",
+    "LPIPS",
+    "CLIP",
+    "Score"
+   ],
+   "headline_claim": "렌더 공간에서 세밀한 시각 차이를 판정하는 생성형 보상 모델, SVG 파싱 평균 +4.1",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2603.16189",
+   "title": "Reliable Reasoning in SVG-LLMs via Multi-Task Multi-Reward Reinforcement Learning (CTRL-S)",
+   "first_author": "Haomin Wang",
+   "year": 2026,
+   "venue": "ECCV 2026 (S2 표기)",
+   "direction_tags": [
+    "R",
+    "D"
+   ],
+   "domain": "icon",
+   "key_metrics": [
+    "DINO",
+    "SSIM",
+    "LPIPS",
+    "success rate",
+    "tokens"
+   ],
+   "headline_claim": "CoT + 145K SVG-Sophia + DINO·텍스트·형식·효율 다중 보상 GRPO",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2603.24575",
+   "title": "VFIG: Vectorizing Complex Figures in SVG with Vision-Language Models",
+   "first_author": "Qijia He",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "D",
+    "B",
+    "R"
+   ],
+   "domain": "diagram (scientific figures)",
+   "key_metrics": [
+    "SSIM",
+    "LPIPS",
+    "ViSim (DINO/CLIP/SigLIP)",
+    "Gemini/GPT VLM-judge",
+    "cleanliness",
+    "render rate",
+    "human Elo"
+   ],
+   "headline_claim": "66K 다이어그램 SVG 데이터 + 구조 인지 벤치 + 커리큘럼 SFT·VLM-judge 보상 RL로 오픈소스 최고",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2603.29852",
+   "title": "VectorGym: A Multi-Task Benchmark for SVG Code Generation, Sketching and Editing",
+   "first_author": "Joan Rodriguez",
+   "year": 2026,
+   "venue": "EMNLP 2026",
+   "direction_tags": [
+    "B",
+    "R"
+   ],
+   "domain": "general (SVG-Stack 기반)",
+   "key_metrics": [
+    "MSE",
+    "LPIPS",
+    "DINO",
+    "CLIP",
+    "VLM-as-a-Judge"
+   ],
+   "headline_claim": "전문가 주석 기반 다과제 SVG 벤치 + 렌더 보상 다과제 GRPO 기준선(Qwen3-VL 8B)",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2604.05072",
+   "title": "Hierarchical SVG Tokenization: Learning Compact Visual Programs for Scalable Vector Graphics Modeling (HiVG)",
+   "first_author": "Ximing Xing",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "M"
+   ],
+   "domain": "icon/general",
+   "key_metrics": [
+    "render success",
+    "TokCnt",
+    "SSIM",
+    "LPIPS",
+    "CLIP",
+    "HPSv2 등"
+   ],
+   "headline_claim": "atomic/segment 토큰의 계층적 SVG 토큰화로 좌표 환각·시퀀스 중복 완화",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2604.08809",
+   "title": "Structural Evaluation Metrics for SVG Generation via Leave-One-Out Analysis",
+   "first_author": "Haonan Zhu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "B"
+   ],
+   "domain": "graphic design (LICA)",
+   "key_metrics": [
+    "purity",
+    "coverage",
+    "compactness",
+    "locality"
+   ],
+   "headline_claim": "요소별 leave-one-out 렌더로 SVG 구조·모듈성 지표 4종 제안",
+   "reliability": "낮음",
+   "code": false
+  },
+  {
+   "arxiv_id": "2604.20730",
+   "title": "Render-in-the-Loop: Vector Graphics Generation via Visual Self-Feedback",
+   "first_author": "Guotao Liang",
+   "year": 2026,
+   "venue": "ECCV 2026 (S2 표기)",
+   "direction_tags": [
+    "M",
+    "O"
+   ],
+   "domain": "icon/illustration",
+   "key_metrics": [
+    "MSE",
+    "LPIPS",
+    "SSIM",
+    "DINO",
+    "(text) FID·CLIP·HPS"
+   ],
+   "headline_claim": "중간 렌더를 누적 캔버스로 보며 단계적으로 생성(VSF 학습 + RaV 추론)",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2605.24398",
+   "title": "VectorArk: Learning Practical Image Vectorization with Rounded Polygon Representation",
+   "first_author": "Tarun Gehlaut",
+   "year": 2026,
+   "venue": "CVPR 2026",
+   "direction_tags": [
+    "M",
+    "D"
+   ],
+   "domain": "icon/logo/flat graphics",
+   "key_metrics": [
+    "LPIPS",
+    "SSIM",
+    "DINO",
+    "MSE"
+   ],
+   "headline_claim": "둥근 다각형 표현 + 열화 모델로 실환경 이미지에 강건한 VLM 벡터화",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2606.31732",
+   "title": "UniCoder: Unified Visual-to-Code Generation via Symbolic Rewards and Reference-Guided Code Optimization",
+   "first_author": "Yaozhi Zheng",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "R"
+   ],
+   "domain": "plot/SVG/web",
+   "key_metrics": [
+    "Low-L / High-L score"
+   ],
+   "headline_claim": "보조 LLM이 코드에서 속성을 뽑아 요소 단위 보상 + 정답 궤적 주입",
+   "reliability": "낮음",
+   "code": false
+  },
+  {
+   "arxiv_id": "2607.27699",
+   "title": "RefineSVG: Visual Feedback-Driven Reinforcement Learning for Image-to-SVG Generation",
+   "first_author": "Shaobo Liu",
+   "year": 2026,
+   "venue": "ACM MM 2026",
+   "direction_tags": [
+    "R",
+    "M",
+    "O"
+   ],
+   "domain": "general",
+   "key_metrics": [
+    "DINO",
+    "CLIP-I2I",
+    "SSIM",
+    "LPIPS",
+    "PSNR",
+    "MSE",
+    "#tokens"
+   ],
+   "headline_claim": "렌더 차이맵을 되먹이는 1-step 자기교정 + 에이전틱 RL, SVG 어휘로 토큰 52% 압축",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2608.26544",
+   "title": "Chart2SVG: Editable SVG Generation from Raster Chart Images",
+   "first_author": "Jinning Cui",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "D",
+    "M",
+    "R"
+   ],
+   "domain": "chart",
+   "key_metrics": [
+    "PSNR",
+    "SSIM",
+    "LPIPS",
+    "foreground IoU",
+    "edge consistency",
+    "failure rate"
+   ],
+   "headline_claim": "차트 의미 토큰 + 33K Beagle+ + 렌더 인지 GRPO로 구조화된 차트 SVG",
+   "reliability": "중간",
+   "code": true
+  },
+  {
+   "arxiv_id": "2609.14657",
+   "title": "Compositional SVG Generation via VLM-Driven Hierarchical Semantic Parsing",
+   "first_author": "Sehwan Park",
+   "year": 2026,
+   "venue": "EMNLP 2026 (Main)",
+   "direction_tags": [
+    "O",
+    "B"
+   ],
+   "domain": "icon/illustration/emoji",
+   "key_metrics": [
+    "Semantic Recall/Precision/F1",
+    "PERE",
+    "MSE",
+    "DINO",
+    "LPIPS",
+    "SSIM"
+   ],
+   "headline_claim": "VLM 에이전트가 장면을 의미·기하 계층으로 재귀 분해해 그룹 구조가 있는 SVG 생성",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2609.34587",
+   "title": "IR4RL: Reinforcement Learning from Intermediate Renders for Image-to-Code Generation",
+   "first_author": "Omri Kaduri",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "R"
+   ],
+   "domain": "icon/illustration (+scientific TikZ)",
+   "key_metrics": [
+    "DINO",
+    "LPIPS",
+    "MSE",
+    "SSIM",
+    "CLIP",
+    "Aesthetic",
+    "tokens"
+   ],
+   "headline_claim": "중간 프리픽스 렌더의 변화로 토큰 단위 진행 보상, SFT·GRPO 대비 향상",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2611.15941",
+   "title": "Lang-SVG: Hierarchical Image Vectorization with Language Priors",
+   "first_author": "Xi Liu",
+   "year": 2026,
+   "venue": "NeurIPS 2026",
+   "direction_tags": [
+    "O",
+    "B"
+   ],
+   "domain": "general (natural images)",
+   "key_metrics": [
+    "SSIM",
+    "PSNR",
+    "LPIPS",
+    "CLIP",
+    "StructXLIP",
+    "part recall",
+    "Child Containment 등"
+   ],
+   "headline_claim": "분할 prior + MLLM 라벨링으로 객체-부품 트리 구조의 SVG, 구조 평가 프로토콜 제안",
+   "reliability": "중간",
+   "code": false
+  },
+  {
+   "arxiv_id": "2611.23807",
+   "title": "Sightline: Long-Window Speculative Decoding for Fast SVG Generation",
+   "first_author": "Yanchao Li",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "direction_tags": [
+    "M"
+   ],
+   "domain": "icon/illustration",
+   "key_metrics": [
+    "speedup (lossless)"
+   ],
+   "headline_claim": "긴 검증 창 speculative decoding으로 OmniSVG·InternSVG를 4.25–13.83배 무손실 가속",
+   "reliability": "중간",
+   "code": true
+  }
+ ],
+ "directions": [
+  {
+   "direction": "요소 단위 검증 보상 — 글자 OCR 일치 · 화살표 끝점 매칭을 규칙으로",
+   "target": "세부 · 연결 · 글자 · 평가 순환",
+   "method": "판정 VLM 대신(또는 함께) 렌더 결과에서 글자·화살표를 규칙으로 맞춰 보상한다. 보상이 Gemini 계열과 독립이라 평가 순환도 끊는다.",
+   "refs": "UniCoder 2606.31732(기호 보상) · Visual-ERM 2603.13224(보상 모델) · RLRF 2505.20793(렌더 보상의 시작)",
+   "tags": "R",
+   "measured": "O",
+   "reuse": "O",
+   "venue_fit": "△",
+   "cost": "중 — 보상 함수 + GRPO(Exp 09 verl 배선 재사용)",
+   "priority": 1
+  },
+  {
+   "direction": "토큰·요소 단위 신용 할당 — 중간 렌더 진행 보상",
+   "target": "세부 · 연결 · 복잡도",
+   "method": "한 장에 스칼라 하나인 보상을 SVG 접두부 렌더 차이로 쪼개, 어느 요소가 틀렸는지 학습 신호에 남긴다.",
+   "refs": "IR4RL 2609.34587 · VFIG 2603.24575(문장 단위 판정 보상)",
+   "tags": "R",
+   "measured": "O",
+   "reuse": "O",
+   "venue_fit": "△",
+   "cost": "중~높음 — Exp 09 코드(closure·advantage)가 이미 있음",
+   "priority": 2
+  },
+  {
+   "direction": "렌더-인-더-루프 반복 수정",
+   "target": "복잡도 · 긴 코드 잘림 · 오류 누적",
+   "method": "생성 → 렌더 → 원본과 비교 → 수정 을 반복해 open-loop 오류 누적을 줄인다.",
+   "refs": "Render-in-the-Loop 2604.20730 · RefineSVG 2607.27699",
+   "tags": "M·O·R",
+   "measured": "O",
+   "reuse": "△",
+   "venue_fit": "O",
+   "cost": "중 — 추론 비용이 반복 수만큼 는다",
+   "priority": 3
+  },
+  {
+   "direction": "다이어그램 구조 지표 + 판정 강건성 평가",
+   "target": "평가 순환 · 픽셀 지표 한계",
+   "method": "요소 매칭(글자·화살표·연결 대상) 지표와 여러 판정 계열 일치도를 벤치로 낸다. 위 1·2 의 평가 쪽 짝이 된다.",
+   "refs": "LOO 2604.08809 · Compositional SVG 2609.14657 · VectorGym 2603.29852",
+   "tags": "B",
+   "measured": "O",
+   "reuse": "O",
+   "venue_fit": "△",
+   "cost": "낮음~중 — 이번 분석 코드가 출발점",
+   "priority": 3
+  },
+  {
+   "direction": "어려운·사람 작성 다이어그램 데이터 + OOD 평가",
+   "target": "복잡도 · 평가 순환(스타일 prior)",
+   "method": "Gemini 생성이 아닌 정답, 도형 수 상위 구간 위주 데이터로 학습·평가한다. 최상위 학회 게재작의 «데이터+모델+벤치» 패턴과 맞는다.",
+   "refs": "StarVector 2312.11556 · OmniSVG 2504.06263 · InternSVG 2510.11341 · WildSVG 2602.21416 · VectorArk 2605.24398",
+   "tags": "D·B",
+   "measured": "O",
+   "reuse": "X",
+   "venue_fit": "O",
+   "cost": "높음 — 데이터 수집·정제",
+   "priority": 4
+  },
+  {
+   "direction": "압축·계층 표현으로 긴 다이어그램 다루기",
+   "target": "긴 코드 잘림 · 복잡도",
+   "method": "좌표·요소를 짧은 토큰열로 표현해 8,192 상한 안에 복잡한 그림을 담는다.",
+   "refs": "HiVG 2604.05072 · CNM 2602.02820",
+   "tags": "M",
+   "measured": "△",
+   "reuse": "X",
+   "venue_fit": "△",
+   "cost": "높음 — 토크나이저·재학습",
+   "priority": 5
+  }
+ ]
+}

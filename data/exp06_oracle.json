@@ -1,0 +1,67 @@
+{
+ "n": 847,
+ "base_correct": 436,
+ "oracle_correct": 533,
+ "base_acc": 51.5,
+ "oracle_acc": 62.9,
+ "base_mean": 50.5,
+ "oracle_mean": 61.9,
+ "oracle_se": 1.7,
+ "all_ev_read_pct": 98.7,
+ "base_all_ev_read_pct": 78.0,
+ "reads_per_q": {
+  "base": 3.09,
+  "oracle": 2.15
+ },
+ "by_base_stage": {
+  "OK": {
+   "n": 436,
+   "oracle_ok": 386
+  },
+  "L": {
+   "n": 95,
+   "oracle_ok": 40
+  },
+  "R": {
+   "n": 30,
+   "oracle_ok": 10
+  },
+  "A": {
+   "n": 71,
+   "oracle_ok": 33
+  },
+  "V": {
+   "n": 74,
+   "oracle_ok": 22
+  },
+  "P": {
+   "n": 141,
+   "oracle_ok": 42
+  }
+ },
+ "oracle_stage": {
+  "P": 194,
+  "V": 60,
+  "A": 53,
+  "OK": 533,
+  "L": 7
+ },
+ "empty_answers": 4,
+ "base_ok_oracle_wrong_stage": {
+  "P": 35,
+  "A": 8,
+  "V": 7
+ },
+ "flip_r1_r4": {
+  "right_n": 411,
+  "right_to_wrong": 70,
+  "wrong_n": 436,
+  "wrong_to_right": 95
+ },
+ "flip_r4_oracle": {
+  "right_n": 436,
+  "right_to_wrong": 50,
+  "wrong_n": 411,
+  "wrong_to_right": 147
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "cfg": {
+  "B": 64,
+  "n": 8,
+  "N": 512,
+  "mini": 16,
+  "mini_resp": 128,
+  "n_updates": 4,
+  "max_prompt": 9000,
+  "max_resp": 8500,
+  "lr": "9e-6",
+  "kl": "0.01",
+  "kl_type": "low_var_kl",
+  "ent": "0.001",
+  "lora_r": 64,
+  "tp": 2,
+  "clip": "0.2",
+  "agg": "token-mean",
+  "temp": "1.0",
+  "norm_std": "True"
+ },
+ "model": {
+  "vocab": 151936,
+  "hidden": 2560,
+  "layers": 36,
+  "patch": 16,
+  "tpatch": 2,
+  "merge": 2,
+  "in_ch": 3,
+  "vis_hidden": 1024,
+  "vis_depth": 24
+ },
+ "measured": {
+  "prompt_length/mean": 567.34375,
+  "prompt_length/max": 2061.0,
+  "response_length/mean": 3481.541015625,
+  "response_length/max": 8500.0,
+  "response_length/clip_ratio": 0.021484375,
+  "critic/score/mean": 0.4410938024520874,
+  "critic/advantages/max": 1.9995931386947632,
+  "critic/advantages/min": -2.4372916221618652,
+  "actor/entropy": 0.3478652767080348,
+  "actor/kl_loss": 0.0016539468188625506,
+  "actor/pg_clipfrac": 0.0018187724786855597,
+  "timing_s/gen": 552.4855954265222,
+  "timing_s/old_log_prob": 190.37592699751258,
+  "timing_s/ref": 67.62967795785517,
+  "timing_s/adv": 0.06546872202306986,
+  "timing_s/update_actor": 507.84631236828864,
+  "timing_s/step": 1396.1435378277674
+ },
+ "src": {
+  "cfg": "_research/02_vfig_reproduce/configs/rl_grpo_qwen3vl4b.sh",
+  "log": "RL 스모크 794287 step 1 (배치 64 · 학습 A100 4장 + 판정 1장)",
+  "model": "_hub/ckpt/VFIG-4B-SFT/config.json"
+ }
+}

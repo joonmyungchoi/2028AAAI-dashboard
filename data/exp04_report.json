@@ -1,0 +1,125 @@
+{
+ "generated_at": "2026-11-29 17:53",
+ "n": 1081,
+ "rows": [
+  {
+   "k": "TXT",
+   "ours": 46.5,
+   "ours_r4": 49.4,
+   "paper": 58.4,
+   "direct": 47.5
+  },
+  {
+   "k": "LAY",
+   "ours": 37.6,
+   "ours_r4": 41.9,
+   "paper": 54.6,
+   "direct": 48.7
+  },
+  {
+   "k": "CHA",
+   "ours": 39.7,
+   "ours_r4": 45.3,
+   "paper": 56.1,
+   "direct": 47.6
+  },
+  {
+   "k": "TAB",
+   "ours": 56.8,
+   "ours_r4": 64.4,
+   "paper": 67.0,
+   "direct": 55.4
+  },
+  {
+   "k": "FIG",
+   "ours": 38.3,
+   "ours_r4": 38.5,
+   "paper": 48.1,
+   "direct": 45.5
+  },
+  {
+   "k": "UNA",
+   "ours": 74.4,
+   "ours_r4": 76.6,
+   "paper": 70.6,
+   "direct": 63.4
+  },
+  {
+   "k": "Acc",
+   "ours": 53.2,
+   "ours_r4": 55.9,
+   "paper": 61.0,
+   "direct": 54.4
+  },
+  {
+   "k": "F1",
+   "ours": 49.8,
+   "ours_r4": 52.4,
+   "paper": 58.7,
+   "direct": 53.1
+  }
+ ],
+ "shards": [
+  {
+   "shard": 0,
+   "n": 271,
+   "acc": 59.0,
+   "acc_r4": 56.4
+  },
+  {
+   "shard": 1,
+   "n": 270,
+   "acc": 48.0,
+   "acc_r4": 56.7
+  },
+  {
+   "shard": 2,
+   "n": 270,
+   "acc": 54.4,
+   "acc_r4": 55.5
+  },
+  {
+   "shard": 3,
+   "n": 270,
+   "acc": 51.5,
+   "acc_r4": 55.2
+  }
+ ],
+ "stage": [
+  {
+   "stage": "근거 쪽 전부 읽음",
+   "right": 342,
+   "wrong": 276,
+   "right_r4": 375,
+   "wrong_r4": 289
+  },
+  {
+   "stage": "일부만 읽음",
+   "right": 22,
+   "wrong": 39,
+   "right_r4": 23,
+   "wrong_r4": 47
+  },
+  {
+   "stage": "하나도 못 읽음",
+   "right": 46,
+   "wrong": 121,
+   "right_r4": 38,
+   "wrong_r4": 75
+  }
+ ],
+ "ends": {
+  "n": 1081,
+  "empty": 20,
+  "max_turns": 17,
+  "reads": 5007,
+  "bad_reads": 1707
+ },
+ "ends_r4": {
+  "n": 1081,
+  "empty": 8,
+  "max_turns": 4,
+  "reads": 3647,
+  "bad_reads": 160
+ }
+}

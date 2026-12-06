@@ -1,0 +1,138 @@
+{
+ "generated_at": "2026-11-26 08:02",
+ "rows": [
+  {
+   "agent": "CC",
+   "bench": "BC+",
+   "metric": "정확도 %",
+   "ours": 80.7,
+   "n": 818,
+   "paper": 80.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "Lite",
+   "bench": "BC+",
+   "metric": "정확도 %",
+   "ours": 62.7,
+   "n": 789,
+   "paper": 62.9,
+   "scored_by": "우리"
+  },
+  {
+   "agent": "CC",
+   "bench": "BEIR ArguAna",
+   "metric": "NDCG@10",
+   "ours": 85.3,
+   "n": 50,
+   "paper": 85.3,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "BEIR SciFact",
+   "metric": "NDCG@10",
+   "ours": 75.7,
+   "n": 49,
+   "paper": 75.7,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "BRIGHT biology",
+   "metric": "NDCG@10",
+   "ours": 77.1,
+   "n": 103,
+   "paper": 77.1,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "BRIGHT earth science",
+   "metric": "NDCG@10",
+   "ours": 69.0,
+   "n": 115,
+   "paper": 69.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "BRIGHT economics",
+   "metric": "NDCG@10",
+   "ours": 46.8,
+   "n": 103,
+   "paper": 46.8,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "BRIGHT robotics",
+   "metric": "NDCG@10",
+   "ours": 56.8,
+   "n": 101,
+   "paper": 56.8,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "NQ",
+   "metric": "정확도 %",
+   "ours": 65.3,
+   "n": 49,
+   "paper": 78.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "TriviaQA",
+   "metric": "정확도 %",
+   "ours": 84.0,
+   "n": 50,
+   "paper": 96.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "Bamboogle",
+   "metric": "정확도 %",
+   "ours": 71.4,
+   "n": 49,
+   "paper": 80.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "HotpotQA",
+   "metric": "정확도 %",
+   "ours": 78.0,
+   "n": 50,
+   "paper": 88.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "2WikiMultihopQA",
+   "metric": "정확도 %",
+   "ours": 78.0,
+   "n": 50,
+   "paper": 82.0,
+   "scored_by": "저자"
+  },
+  {
+   "agent": "CC",
+   "bench": "MuSiQue",
+   "metric": "정확도 %",
+   "ours": 64.0,
+   "n": 50,
+   "paper": 74.0,
+   "scored_by": "저자"
+  }
+ ],
+ "judge": {
+  "n": 818,
+  "agree": 787,
+  "ours_only": 7,
+  "author_only": 20,
+  "parse_fail": 6
+ }
+}

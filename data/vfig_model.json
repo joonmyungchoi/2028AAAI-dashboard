@@ -1,0 +1,347 @@
+{
+ "src": {
+  "generated": "2026-11-30T07:14:23+00:00",
+  "script": "_research/site/export_vfig_model.py",
+  "demo": "public/data/vfig_demo.json (Exp 02 · 로그인 노드 추론 · export_vfig_demo.py)",
+  "processor": "XunmeiLiu/VFIG-4B @448d410e (프로세서·토크나이저 파일만)",
+  "data": "VFIG-Bench(QijiaHe/VFIG-Data · ODC-BY 1.0)"
+ },
+ "settings": {
+  "prompt": "Convert this figure into valid SVG code.",
+  "decoding": "탐욕(do_sample=False)",
+  "max_new_tokens": 8192,
+  "patch": 16,
+  "merge": 2,
+  "engine": "HF transformers · A100 1장(로그인 노드 클러스터)"
+ },
+ "pool": 397,
+ "seed": 0,
+ "repro": {
+  "n_ref": 397,
+  "infer_done": 24,
+  "infer_svg": 24,
+  "infer_hit_max": 0
+ },
+ "rows": [
+  {
+   "i": 0,
+   "orig": "demo/vfig/00_orig.png",
+   "svg": "demo/vfig/00_vfig4b.svg",
+   "w": 500,
+   "h": 450,
+   "copy_wh": [
+    500,
+    450
+   ],
+   "image_tokens": 224,
+   "grid": [
+    1,
+    28,
+    32
+   ],
+   "resized": [
+    512,
+    448
+   ],
+   "prompt_tokens": 242,
+   "new_tokens": 1015,
+   "sec": 72.28,
+   "hit_max": false,
+   "svg_tokens": 1014,
+   "elements": {
+    "path": 1,
+    "line": 7,
+    "rect": 6,
+    "text": 7
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 95.35,
+   "CLIP": 94.52,
+   "LPIPS": 17.07,
+   "MSE": 1.48,
+   "SSIM": 79.23
+  },
+  {
+   "i": 1,
+   "orig": "demo/vfig/01_orig.png",
+   "svg": "demo/vfig/01_vfig4b.svg",
+   "w": 720,
+   "h": 480,
+   "copy_wh": [
+    720,
+    480
+   ],
+   "image_tokens": 330,
+   "grid": [
+    1,
+    30,
+    44
+   ],
+   "resized": [
+    704,
+    480
+   ],
+   "prompt_tokens": 348,
+   "new_tokens": 1368,
+   "sec": 89.29,
+   "hit_max": false,
+   "svg_tokens": 1367,
+   "elements": {
+    "rect": 10,
+    "text": 8,
+    "tspan": 14,
+    "circle": 5
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 92.19,
+   "CLIP": 98.11,
+   "LPIPS": 25.39,
+   "MSE": 5.36,
+   "SSIM": 70.45
+  },
+  {
+   "i": 2,
+   "orig": "demo/vfig/02_orig.png",
+   "svg": "demo/vfig/02_vfig4b.svg",
+   "w": 850,
+   "h": 420,
+   "copy_wh": [
+    850,
+    420
+   ],
+   "image_tokens": 351,
+   "grid": [
+    1,
+    26,
+    54
+   ],
+   "resized": [
+    864,
+    416
+   ],
+   "prompt_tokens": 369,
+   "new_tokens": 2196,
+   "sec": 146.67,
+   "hit_max": false,
+   "svg_tokens": 2195,
+   "elements": {
+    "polygon": 1,
+    "rect": 20,
+    "text": 20,
+    "path": 1,
+    "line": 10
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 90.14,
+   "CLIP": 94.43,
+   "LPIPS": 28.59,
+   "MSE": 3.08,
+   "SSIM": 71.12
+  },
+  {
+   "i": 3,
+   "orig": "demo/vfig/03_orig.png",
+   "svg": "demo/vfig/03_vfig4b.svg",
+   "w": 500,
+   "h": 1050,
+   "copy_wh": [
+    476,
+    1000
+   ],
+   "image_tokens": 528,
+   "grid": [
+    1,
+    66,
+    32
+   ],
+   "resized": [
+    512,
+    1056
+   ],
+   "prompt_tokens": 546,
+   "new_tokens": 3810,
+   "sec": 229.02,
+   "hit_max": false,
+   "svg_tokens": 3809,
+   "elements": {
+    "path": 2,
+    "rect": 23,
+    "text": 44,
+    "line": 16
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 84.74,
+   "CLIP": 94.07,
+   "LPIPS": 57.61,
+   "MSE": 3.3,
+   "SSIM": 64.41
+  },
+  {
+   "i": 4,
+   "orig": "demo/vfig/04_orig.png",
+   "svg": "demo/vfig/04_vfig4b.svg",
+   "w": 850,
+   "h": 220,
+   "copy_wh": [
+    850,
+    220
+   ],
+   "image_tokens": 189,
+   "grid": [
+    1,
+    14,
+    54
+   ],
+   "resized": [
+    864,
+    224
+   ],
+   "prompt_tokens": 207,
+   "new_tokens": 1164,
+   "sec": 77.17,
+   "hit_max": false,
+   "svg_tokens": 1163,
+   "elements": {
+    "polygon": 1,
+    "rect": 4,
+    "path": 3,
+    "text": 8,
+    "line": 3
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 85.96,
+   "CLIP": 87.98,
+   "LPIPS": 27.74,
+   "MSE": 4.18,
+   "SSIM": 82.42
+  },
+  {
+   "i": 5,
+   "orig": "demo/vfig/05_orig.png",
+   "svg": "demo/vfig/05_vfig4b.svg",
+   "w": 1200,
+   "h": 220,
+   "copy_wh": [
+    1000,
+    183
+   ],
+   "image_tokens": 266,
+   "grid": [
+    1,
+    14,
+    76
+   ],
+   "resized": [
+    1216,
+    224
+   ],
+   "prompt_tokens": 284,
+   "new_tokens": 2722,
+   "sec": 158.69,
+   "hit_max": false,
+   "svg_tokens": 2721,
+   "elements": {
+    "rect": 10,
+    "text": 21,
+    "line": 23,
+    "path": 8,
+    "ellipse": 1,
+    "circle": 5,
+    "polyline": 1
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 85.98,
+   "CLIP": 93.26,
+   "LPIPS": 26.92,
+   "MSE": 6.03,
+   "SSIM": 60.33
+  },
+  {
+   "i": 6,
+   "orig": "demo/vfig/06_orig.png",
+   "svg": "demo/vfig/06_vfig4b.svg",
+   "w": 1000,
+   "h": 600,
+   "copy_wh": [
+    1000,
+    600
+   ],
+   "image_tokens": 589,
+   "grid": [
+    1,
+    38,
+    62
+   ],
+   "resized": [
+    992,
+    608
+   ],
+   "prompt_tokens": 607,
+   "new_tokens": 3546,
+   "sec": 237.52,
+   "hit_max": false,
+   "svg_tokens": 3545,
+   "elements": {
+    "polygon": 1,
+    "rect": 32,
+    "text": 25,
+    "line": 5,
+    "path": 9,
+    "tspan": 7
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 78.84,
+   "CLIP": 80.99,
+   "LPIPS": 48.46,
+   "MSE": 5.74,
+   "SSIM": 73.72
+  },
+  {
+   "i": 7,
+   "orig": "demo/vfig/07_orig.png",
+   "svg": "demo/vfig/07_vfig4b.svg",
+   "w": 1200,
+   "h": 500,
+   "copy_wh": [
+    1000,
+    417
+   ],
+   "image_tokens": 608,
+   "grid": [
+    1,
+    32,
+    76
+   ],
+   "resized": [
+    1216,
+    512
+   ],
+   "prompt_tokens": 626,
+   "new_tokens": 5711,
+   "sec": 340.46,
+   "hit_max": false,
+   "svg_tokens": 5710,
+   "elements": {
+    "polygon": 19,
+    "rect": 20,
+    "line": 34,
+    "circle": 18,
+    "text": 36
+   },
+   "xml_ok": true,
+   "render_ok": true,
+   "DINO": 87.17,
+   "CLIP": 88.31,
+   "LPIPS": 28.42,
+   "MSE": 4.18,
+   "SSIM": 64.78
+  }
+ ]
+}

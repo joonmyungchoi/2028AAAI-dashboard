@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <!-- Arrowhead Marker -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black" />
+    </marker>
+    <!-- Styles -->
+    <style>
+      .label-text { font-size: 20px; font-style: italic; fill: black; }
+      .box-text { font-size: 22px; fill: black; text-anchor: middle; dominant-baseline: middle; }
+      .box-border { stroke: black; stroke-width: 2; }
+      .dashed-box { fill: none; stroke: #888888; stroke-width: 2; stroke-dasharray: 6,4; }
+      .dashed-blue { fill: none; stroke: #6C8EBF; stroke-width: 2; stroke-dasharray: 6,4; }
+      .arrow-line { stroke: black; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .connector { stroke: black; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="white" />
+
+  <!-- ================= LEFT SECTION: USER/ITEM ================= -->
+  
+  <!-- Main Container -->
+  <rect x="10" y="110" width="240" height="280" class="dashed-box" />
+  
+  <!-- Labels -->
+  <text x="45" y="90" class="label-text">User</text>
+  <text x="165" y="90" class="label-text">Item</text>
+
+  <!-- Inner Boxes (2x2 Grid) -->
+  <!-- Row 1 -->
+  <rect x="40" y="160" width="80" height="80" fill="#FAD7C3" class="box-border" />
+  <text x="80" y="190" class="box-text">Cat</text>
+  
+  <rect x="150" y="160" width="80" height="80" fill="#B2DFDB" class="box-border" />
+  <text x="190" y="190" class="box-text">bone</text>
+
+  <!-- Row 2 -->
+  <rect x="40" y="280" width="80" height="80" fill="#FAD7C3" class="box-border" />
+  <text x="80" y="310" class="box-text">Dog</text>
+
+  <rect x="150" y="280" width="80" height="80" fill="#B2DFDB" class="box-border" />
+  <text x="190" y="310" class="box-text">fish</text>
+
+  <!-- ================= MIDDLE SECTION: PROCESSING ================= -->
+
+  <!-- Splitter Lines -->
+  <path d="M 250 250 L 280 250 M 280 150 L 280 360" class="connector" />
+  <line x1="280" y1="150" x2="320" y2="150" class="arrow-line" />
+  <line x1="280" y1="360" x2="320" y2="360" class="arrow-line" />
+
+  <!-- RS Block -->
+  <rect x="325" y="100" width="60" height="120" rx="10" fill="#D0D5E6" class="box-border" />
+  <text x="355" y="160" class="box-text" font-size="24">RS</text>
+
+  <!-- ER Block -->
+  <rect x="325" y="310" width="60" height="120" rx="10" fill="#D0D5E6" class="box-border" />
+  <text x="355" y="360" class="box-text" font-size="24">ER</text>
+
+  <!-- Output Arrows -->
+  <line x1="395" y1="150" x2="440" y2="150" class="arrow-line" />
+  <line x1="395" y1="360" x2="440" y2="360" class="arrow-line" />
+
+  <!-- ================= TOP RIGHT SECTION: USER-ITEM PAIR ================= -->
+
+  <!-- Container -->
+  <rect x="460" y="50" width="210" height="180" class="dashed-blue" />
+  <text x="565" y="35" class="label-text" font-size="24" text-anchor="middle">User-Item pair</text>
+
+  <!-- Inner Grid -->
+  <!-- Row 1 -->
+  <rect x="470" y="70" width="80" height="80" fill="#D9CCE5" class="box-border" />
+  <text x="510" y="110" class="box-text">Cat</text>
+  
+  <line x1="550" y1="110" x2="590" y2="110" class="connector" />
+  
+  <rect x="590" y="70" width="80" height="80" fill="#D9CCE5" class="box-border" />
+  <text x="630" y="110" class="box-text">fish</text>
+
+  <!-- Row 2 -->
+  <rect x="470" y="150" width="80" height="80" fill="#D9CCE5" class="box-border" />
+  <text x="510" y="190" class="box-text">Dog</text>
+  
+  <line x1="550" y1="190" x2="590" y2="190" class="connector" />
+  
+  <rect x="590" y="150" width="80" height="80" fill="#D9CCE5" class="box-border" />
+  <text x="630" y="190" class="box-text">bone</text>
+
+  <!-- ================= BOTTOM RIGHT SECTION: EXPLANATION GENERATION ================= -->
+
+  <!-- Container -->
+  <rect x="460" y="280" width="500" height="200" class="dashed-blue" />
+  <text x="710" y="265" class="label-text" font-size="22" text-anchor="middle">Explanation Generation</text>
+
+  <!-- Inner Grid -->
+  <!-- Row 1 -->
+  <rect x="470" y="310" width="80" height="80" fill="#F4CCCC" class="box-border" />
+  <text x="510" y="340" class="box-text">Cat</text>
+  
+  <line x1="550" y1="340" x2="590" y2="340" class="connector" />
+  
+  <rect x="590" y="310" width="80" height="80" fill="#F4CCCC" class="box-border" />
+  <text x="630" y="340" class="box-text">fish</text>
+  
+  <line x1="670" y1="340" x2="710" y2="340" class="connector" />
+  
+  <rect x="710" y="310" width="230" height="80" rx="10" fill="white" stroke="#F4CCCC" stroke-width="2" />
+  <text x="825" y="345" class="box-text" font-size="20">“Cats love fish.”</text>
+
+  <!-- Row 2 -->
+  <rect x="470" y="390" width="80" height="80" fill="#F4CCCC" class="box-border" />
+  <text x="510" y="420" class="box-text">Dog</text>
+  
+  <line x1="550" y1="420" x2="590" y2="420" class="connector" />
+  
+  <rect x="590" y="390" width="80" height="80" fill="#F4CCCC" class="box-border" />
+  <text x="630" y="420" class="box-text">bone</text>
+  
+  <line x1="670" y1="420" x2="710" y2="420" class="connector" />
+  
+  <rect x="710" y="390" width="230" height="80" rx="10" fill="white" stroke="#F4CCCC" stroke-width="2" />
+  <text x="825" y="425" class="box-text" font-size="20">“Dogs love bones.”</text>
+
+</svg>

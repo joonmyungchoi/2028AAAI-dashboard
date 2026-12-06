@@ -1,0 +1,183 @@
+{
+ "n": 1081,
+ "wrong": 468,
+ "stage": {
+  "P": 141,
+  "L": 95,
+  "V": 74,
+  "H": 52,
+  "A": 71,
+  "R": 30,
+  "근거 쪽 없음": 5
+ },
+ "tables": {
+  "근거 종류(답 있음)": {
+   "Chart": {
+    "n": 178,
+    "acc": 46.1,
+    "wrong": 96
+   },
+   "Figure": {
+    "n": 301,
+    "acc": 39.2,
+    "wrong": 183
+   },
+   "Generalized-text (Layout)": {
+    "n": 118,
+    "acc": 43.2,
+    "wrong": 67
+   },
+   "Pure-text (Plain-text)": {
+    "n": 298,
+    "acc": 50.0,
+    "wrong": 149
+   },
+   "Table": {
+    "n": 217,
+    "acc": 65.4,
+    "wrong": 75
+   }
+  },
+  "근거 쪽 수(답 있음)": {
+   "0": {
+    "n": 12,
+    "acc": 58.3,
+    "wrong": 5
+   },
+   "1": {
+    "n": 489,
+    "acc": 57.1,
+    "wrong": 210
+   },
+   "2": {
+    "n": 246,
+    "acc": 49.2,
+    "wrong": 125
+   },
+   "3+": {
+    "n": 112,
+    "acc": 32.1,
+    "wrong": 76
+   }
+  },
+  "답 형식": {
+   "Float": {
+    "n": 159,
+    "acc": 67.9,
+    "wrong": 51
+   },
+   "Int": {
+    "n": 299,
+    "acc": 45.8,
+    "wrong": 162
+   },
+   "List": {
+    "n": 151,
+    "acc": 36.4,
+    "wrong": 96
+   },
+   "None": {
+    "n": 222,
+    "acc": 76.6,
+    "wrong": 52
+   },
+   "Str": {
+    "n": 250,
+    "acc": 57.2,
+    "wrong": 107
+   }
+  },
+  "문서 종류": {
+   "Academic paper": {
+    "n": 199,
+    "acc": 53.8,
+    "wrong": 92
+   },
+   "Administration/Industry file": {
+    "n": 81,
+    "acc": 59.3,
+    "wrong": 33
+   },
+   "Brochure": {
+    "n": 100,
+    "acc": 50.0,
+    "wrong": 50
+   },
+   "Financial report": {
+    "n": 117,
+    "acc": 65.8,
+    "wrong": 40
+   },
+   "Guidebook": {
+    "n": 155,
+    "acc": 54.8,
+    "wrong": 70
+   },
+   "Research report / Introduction": {
+    "n": 291,
+    "acc": 58.4,
+    "wrong": 121
+   },
+   "Tutorial/Workshop": {
+    "n": 138,
+    "acc": 55.1,
+    "wrong": 62
+   }
+  },
+  "문서 쪽수 4분위": {
+   "Q1": {
+    "n": 289,
+    "acc": 56.4,
+    "wrong": 126
+   },
+   "Q2": {
+    "n": 255,
+    "acc": 58.4,
+    "wrong": 106
+   },
+   "Q3": {
+    "n": 273,
+    "acc": 53.1,
+    "wrong": 128
+   },
+   "Q4": {
+    "n": 264,
+    "acc": 59.1,
+    "wrong": 108
+   }
+  },
+  "개수 세기(답 있음)": {
+   "False": {
+    "n": 613,
+    "acc": 54.2,
+    "wrong": 281
+   },
+   "True": {
+    "n": 246,
+    "acc": 45.1,
+    "wrong": 135
+   }
+  }
+ },
+ "len_quartiles": [
+  21.0,
+  28.0,
+  60.0
+ ],
+ "vis_wrong_stage": {
+  "P": 64,
+  "L": 60,
+  "V": 74,
+  "A": 59,
+  "R": 16,
+  "근거 쪽 없음": 4
+ },
+ "counting_wrong_stage": {
+  "L": 32,
+  "P": 36,
+  "V": 32,
+  "R": 9,
+  "A": 23,
+  "근거 쪽 없음": 3
+ }
+}

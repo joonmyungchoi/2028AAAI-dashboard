@@ -1,0 +1,818 @@
+{
+ "title": "2028AAAI 실험 대시보드",
+ "kicker": "2028AAAI · 베이스 논문 DCI(arXiv 2605.05242)",
+ "lede": "상위 = 수명주기, 하위 = 질문 하나짜리 탭. 결론·해석은 💡 인사이트에 남긴다.",
+ "footLeft": "2028AAAI 실험 대시보드 · experiment-dashboard 스킬",
+ "kpis": [],
+ "hero": null,
+ "navGroups": [
+  {
+   "id": "nav_viz",
+   "name": "시각화",
+   "groups": [
+    "g_hc_overview",
+    "g_hc_files",
+    "g_hc_q",
+    "g_hc_samples",
+    "g_hc_browser",
+    "g_atm_overview",
+    "g_atm_comp",
+    "g_atm_qstats",
+    "g_atm_samples",
+    "g_atm_browser",
+    "g_oke_overview",
+    "g_oke_comp",
+    "g_oke_qstats",
+    "g_oke_samples",
+    "g_oke_browser",
+    "g_viz",
+    "g_vfig_data",
+    "g_slide2svg",
+    "g_vfig",
+    "g_vfig_t1",
+    "g_vfig_t2"
+   ],
+   "sections": [
+    {
+     "label": "HippoCamp 데이터",
+     "groups": [
+      "g_hc_overview",
+      "g_hc_files",
+      "g_hc_q",
+      "g_hc_samples",
+      "g_hc_browser"
+     ]
+    },
+    {
+     "label": "후보 벤치마크 · ATM-Bench",
+     "groups": [
+      "g_atm_overview",
+      "g_atm_comp",
+      "g_atm_qstats",
+      "g_atm_samples",
+      "g_atm_browser"
+     ]
+    },
+    {
+     "label": "후보 벤치마크 · OmniKE-Bench",
+     "groups": [
+      "g_oke_overview",
+      "g_oke_comp",
+      "g_oke_qstats",
+      "g_oke_samples",
+      "g_oke_browser"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nav_pipe",
+   "name": "파이프라인",
+   "groups": [
+    "g_pipe",
+    "g_pipe_omnisvg",
+    "g_pipe_vfig",
+    "g_pipe_vfig_rl"
+   ]
+  },
+  {
+   "id": "nav_perf",
+   "name": "성능",
+   "groups": [
+    "g_perf"
+   ]
+  },
+  {
+   "id": "nav_analysis",
+   "name": "분석",
+   "groups": [
+    "g_slice",
+    "g_hc_stage0",
+    "g_hc10",
+    "g_da06",
+    "g_ana_omnisvg",
+    "g_ana_vfig",
+    "g_vfig_rl_fail",
+    "g_vfig_fail",
+    "g_vfig_ps3",
+    "g_vfig_weak",
+    "g_vfig_lit"
+   ]
+  },
+  {
+   "id": "nav_impl",
+   "name": "구현 검증",
+   "groups": [
+    "g_report",
+    "g_repeat",
+    "g_hc05",
+    "g_da04",
+    "g_vfig02",
+    "g_vfig_rl_ckpt"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "g_hc_overview",
+   "name": "HippoCamp 개요",
+   "experiments": [
+    "exp05_overview"
+   ]
+  },
+  {
+   "id": "g_hc_files",
+   "name": "파일 구성",
+   "experiments": [
+    "exp05_files"
+   ]
+  },
+  {
+   "id": "g_hc_q",
+   "name": "문항 통계",
+   "experiments": [
+    "exp05_questions"
+   ]
+  },
+  {
+   "id": "g_hc_samples",
+   "name": "문항 샘플",
+   "experiments": [
+    "exp05_samples"
+   ]
+  },
+  {
+   "id": "g_hc_browser",
+   "name": "파일 브라우저",
+   "experiments": [
+    "exp05_browser"
+   ]
+  },
+  {
+   "id": "g_viz",
+   "name": "궤적 뷰어",
+   "experiments": [
+    "ph_viz"
+   ]
+  },
+  {
+   "id": "g_pipe",
+   "name": "에이전트 흐름",
+   "experiments": [
+    "ph_pipe"
+   ]
+  },
+  {
+   "id": "g_perf",
+   "name": "본 실험",
+   "experiments": [
+    "ph_perf"
+   ]
+  },
+  {
+   "id": "g_slice",
+   "name": "유형 분할(공개 궤적)",
+   "experiments": [
+    "exp01_slice"
+   ]
+  },
+  {
+   "id": "g_report",
+   "name": "보고 재현",
+   "experiments": [
+    "exp01_report"
+   ]
+  },
+  {
+   "id": "g_repeat",
+   "name": "반복 재현",
+   "experiments": [
+    "exp01_repeat",
+    "exp01_repeat27"
+   ],
+   "expNames": {
+    "exp01_repeat": "Qwen3.5-9B",
+    "exp01_repeat27": "Qwen3.8-27B 4비트판"
+   },
+   "goal": "같은 설정을 샘플링 시드만 바꿔 두 번 돌리면 같은 성능이 나오는가 (H2′ · H3).",
+   "setup": "DCI-Agent-Lite + 오픈 웨이트 백본(vLLM · A100 40GB 1장) · BC+ 100문항(시드 0 표본) · temperature 1.0 · 턴 상한 300 · 판정 Qwen3.5-9B · 9B — R1 slurm 712305~712308 · R2 714272~714275 · 27B 4비트판(RedHatAI/Qwen3.8-27B-INT4 · KV 캐시 bfloat16 · 조각당 동시 4) — R1 slurm 720704~720707"
+  },
+  {
+   "id": "g_hc_stage0",
+   "name": "HippoCamp 0단계 분석",
+   "experiments": [
+    "exp07_stage0"
+   ]
+  },
+  {
+   "id": "g_hc10",
+   "name": "HippoCamp 약점",
+   "experiments": [
+    "exp10_stage"
+   ]
+  },
+  {
+   "id": "g_atm_overview",
+   "name": "ATM-Bench 개요",
+   "experiments": [
+    "atm_overview"
+   ]
+  },
+  {
+   "id": "g_atm_comp",
+   "name": "기억 구성",
+   "experiments": [
+    "atm_comp"
+   ]
+  },
+  {
+   "id": "g_atm_qstats",
+   "name": "문항 통계",
+   "experiments": [
+    "atm_qstats"
+   ]
+  },
+  {
+   "id": "g_atm_samples",
+   "name": "문항 샘플",
+   "experiments": [
+    "atm_samples"
+   ]
+  },
+  {
+   "id": "g_atm_browser",
+   "name": "기억 브라우저",
+   "experiments": [
+    "atm_browser"
+   ]
+  },
+  {
+   "id": "g_oke_overview",
+   "name": "OmniKE-Bench 개요",
+   "experiments": [
+    "oke_overview"
+   ]
+  },
+  {
+   "id": "g_oke_comp",
+   "name": "파일 구성",
+   "experiments": [
+    "oke_comp"
+   ]
+  },
+  {
+   "id": "g_oke_qstats",
+   "name": "문항 통계",
+   "experiments": [
+    "oke_qstats"
+   ]
+  },
+  {
+   "id": "g_oke_samples",
+   "name": "문항 샘플",
+   "experiments": [
+    "oke_samples"
+   ]
+  },
+  {
+   "id": "g_oke_browser",
+   "name": "파일 브라우저",
+   "experiments": [
+    "oke_browser"
+   ]
+  },
+  {
+   "id": "g_hc05",
+   "name": "HippoCamp 재현",
+   "experiments": [
+    "exp05_report"
+   ]
+  },
+  {
+   "id": "g_da04",
+   "name": "DocAtlas 재현",
+   "experiments": [
+    "exp04_report"
+   ]
+  },
+  {
+   "id": "g_da06",
+   "name": "DocAtlas 약점",
+   "experiments": [
+    "exp06_stage"
+   ]
+  },
+  {
+   "id": "g_vfig",
+   "name": "VFIG 데모",
+   "experiments": [
+    "vfig_demo"
+   ]
+  },
+  {
+   "id": "g_vfig_data",
+   "name": "VFIG 데이터",
+   "experiments": [
+    "vfig_data"
+   ]
+  },
+  {
+   "id": "g_slide2svg",
+   "name": "Slide2SVG 데이터",
+   "experiments": [
+    "slide2svg"
+   ]
+  },
+  {
+   "id": "g_vfig02",
+   "name": "VFIG 재현",
+   "experiments": [
+    "vfig_repro"
+   ]
+  },
+  {
+   "id": "g_pipe_omnisvg",
+   "name": "OmniSVG-4B 파이프라인",
+   "experiments": [
+    "omnisvg_pipe"
+   ]
+  },
+  {
+   "id": "g_pipe_vfig",
+   "name": "VFIG-4B 파이프라인",
+   "experiments": [
+    "vfig_pipe"
+   ]
+  },
+  {
+   "id": "g_ana_omnisvg",
+   "name": "OmniSVG-4B 모델 분석",
+   "experiments": [
+    "omnisvg_ana"
+   ]
+  },
+  {
+   "id": "g_ana_vfig",
+   "name": "VFIG-4B 모델 분석",
+   "experiments": [
+    "vfig_ana"
+   ]
+  },
+  {
+   "id": "g_vfig_t1",
+   "name": "VFIG 표 1 지표",
+   "experiments": [
+    "vfig_t1"
+   ]
+  },
+  {
+   "id": "g_vfig_t2",
+   "name": "VFIG 표 2 지표",
+   "experiments": [
+    "vfig_t2"
+   ]
+  },
+  {
+   "id": "g_vfig_fail",
+   "name": "VFIG 실패 유형",
+   "experiments": [
+    "vfig_fail"
+   ]
+  },
+  {
+   "id": "g_vfig_ps3",
+   "name": "VFIG 계획 먼저 탐침",
+   "experiments": [
+    "vfig_ps3"
+   ]
+  },
+  {
+   "id": "g_vfig_weak",
+   "name": "VFIG-4B 약점 분석",
+   "experiments": [
+    "vfig_weak"
+   ]
+  },
+  {
+   "id": "g_vfig_lit",
+   "name": "image→SVG 문헌·디벨롭 방향",
+   "experiments": [
+    "vfig_lit"
+   ]
+  },
+  {
+   "id": "g_pipe_vfig_rl",
+   "name": "VFIG RL 한 스텝",
+   "experiments": [
+    "vfig_rl_step"
+   ]
+  },
+  {
+   "id": "g_vfig_rl_ckpt",
+   "name": "VFIG RL 곡선",
+   "experiments": [
+    "vfig_rl_ckpt"
+   ]
+  },
+  {
+   "id": "g_vfig_rl_fail",
+   "name": "VFIG RL 실패 유형",
+   "experiments": [
+    "vfig_rl_fail"
+   ]
+  }
+ ],
+ "experiments": {
+  "ph_viz": {
+   "num": "—",
+   "title": "궤적 뷰어",
+   "goal": "질의별 에이전트 궤적(도구 호출·관측·답)을 눈으로 본다.",
+   "status": "빈 탭"
+  },
+  "ph_pipe": {
+   "num": "—",
+   "title": "에이전트 흐름",
+   "goal": "질의 → 도구 호출 → 컨텍스트 관리 → 답의 실행 흐름.",
+   "status": "빈 탭"
+  },
+  "ph_perf": {
+   "num": "—",
+   "title": "본 실험",
+   "goal": "논문 표에 들어갈 수치.",
+   "status": "빈 탭"
+  },
+  "exp01_report": {
+   "num": "01",
+   "title": "보고 재현",
+   "status": "완료",
+   "goal": "저자 공개 궤적을 다시 채점하면 논문 표의 값이 나오는가 (H1).",
+   "setup": "HF DCI-Agent/eval-logs 공개 궤적 · CC 는 저자 채점 파일 · Lite BC+ 는 Qwen3.5-9B 판정(논문 부록 C.3 프롬프트)"
+  },
+  "exp01_repeat": {
+   "num": "01",
+   "title": "반복 재현 — Qwen3.5-9B",
+   "status": "완료",
+   "goal": "같은 설정을 샘플링 시드만 바꿔 두 번 돌리면 같은 성능이 나오는가 (H2′ · H3).",
+   "setup": "DCI-Agent-Lite + Qwen3.5-9B(vLLM · A100 40GB 1장) · BC+ 100문항(시드 0 표본) · temperature 1.0 · 턴 상한 300 · R1 slurm 712305~712308 · R2 714272~714275 · 판정 Qwen3.5-9B"
+  },
+  "exp01_slice": {
+   "num": "01",
+   "title": "유형 분할(공개 궤적)",
+   "status": "예비",
+   "goal": "DCI 가 맞히는 문제와 틀리는 문제는 무엇으로 갈리는가 — 저자 공개 궤적 기준의 예비 분할.",
+   "setup": "BC+ 공개 궤적 · CC 저자 채점 818문항 · Lite 우리 판정 789문항 · Lite·CC 공통 778문항 · 백본은 저자 설정(GPT-5.4 nano · Claude Sonnet 4.6)"
+  },
+  "exp01_repeat27": {
+   "num": "01",
+   "title": "반복 재현 — Qwen3.8-27B 4비트판",
+   "status": "진행중",
+   "goal": "백본을 Qwen3.8-27B 4비트판으로 올려 같은 절차(H2′ · H3)를 다시 판정한다.",
+   "setup": "RedHatAI/Qwen3.8-27B-INT4(가중치 4비트 · KV 캐시 bfloat16) · 같은 100문항 · 조각당 동시 4 · R1 slurm 720704~720707 · 판정 Qwen3.5-9B"
+  },
+  "exp05_overview": {
+   "num": "05",
+   "title": "HippoCamp 개요",
+   "status": "조회",
+   "goal": "HippoCamp 데이터에 어떤 분석이 있는지 한눈에 보고 각 탭으로 이동한다.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 프로필 3개(Adam · Bei · Victoria — 가상 사용자 한 명의 PC 파일 시스템) · 풀셋 = 논문 표 2 대상 581문항 · 서브셋 = 저자가 따로 낸 56문항 판"
+  },
+  "exp05_files": {
+   "num": "05",
+   "title": "파일 구성",
+   "status": "조회",
+   "goal": "프로필마다 어떤 종류의 파일이 얼마나 있는가.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 크기 = 받은 원본 파일을 디스크에서 직접 잼 · 모달리티·생성 날짜 = 저자 Gold 의 file_info"
+  },
+  "exp05_questions": {
+   "num": "05",
+   "title": "문항 통계",
+   "status": "조회",
+   "goal": "문항이 무엇을 묻고, 답하는 데 근거 파일이 몇 개나 필요한가.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 문항 JSON(Fullset/<프로필>.json · Subset/<프로필>_Subset.json)의 QA_type · file_path · data_source · profiling_type · agent_cap"
+  },
+  "exp05_samples": {
+   "num": "05",
+   "title": "문항 샘플",
+   "status": "조회",
+   "goal": "문항 하나의 질문·정답·풀이 단계와 근거 파일 원본·내용을 함께 본다.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 문항 JSON 의 question · answer · evidence · rationale + 근거 파일 원본(이미지·영상·오디오·PDF 는 화면에서 열림 · 첫 근거 시각·쪽부터 · 브라우저가 못 트는 영상 14개는 H.264·AAC 변환본으로 재생) + Gold 파싱 텍스트 앞 3,000자"
+  },
+  "exp05_browser": {
+   "num": "05",
+   "title": "파일 브라우저",
+   "status": "조회",
+   "goal": "프로필 폴더를 열어 파일 원본과 메타데이터·내용을 본다.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 원본 폴더 트리 · 원본 = 받은 파일 그대로(public/raw 심링크 · 이미지·영상·오디오·PDF 는 화면에서 열림 · 브라우저가 못 트는 영상 14개는 H.264·AAC 변환본으로 재생) · 메타데이터 = Gold file_info(생성·수정 날짜 · 위치) · 내용 = Gold 앞 500자"
+  },
+  "exp07_stage0": {
+   "num": "07",
+   "title": "HippoCamp 0단계 분석",
+   "status": "잠정",
+   "goal": "숨은 연결(시간·이벤트·프로젝트·버전·집계) 가설을 HippoCamp 에서 검증할 수 있는가 — 문항의 연결 유형·분해 가능성·근거 겹침을 잰다.",
+   "setup": "HF MMMem-org/HippoCamp @ ff212ff7ec · 풀셋 581문항 · 기계 필드 = 문항 JSON · connection_type·decomposable·차트 판정 = LLM(Claude Sonnet 5.5 서브에이전트 · 기준 classification_prompt.md v1) · JM 수동 검수 전 잠정 · 원문 _research/07_hippocamp_benchmark_analysis"
+  },
+  "atm_overview": {
+   "num": "—",
+   "title": "ATM-Bench 개요",
+   "status": "조회",
+   "goal": "ATM-Bench 데이터에 무엇이 있는지 한눈에 보고 각 탭으로 이동한다.",
+   "setup": "HF Jingbiao/ATM-Bench @ 78e826dc07 · arXiv 2603.01990 · 한 사람의 약 4년치 기억(이메일 6,742 · 사진 3,759 · 영상 533) · 문항 본판 1,013 · Hard 31 · 데이터 CC BY-NC 4.0 · 원본·문항 원문은 공개 주소에서 인증 링크가 있어야 열림"
+  },
+  "atm_comp": {
+   "num": "—",
+   "title": "기억 구성",
+   "status": "조회",
+   "goal": "기억이 언제·어디서·어떤 종류로 쌓였나.",
+   "setup": "HF Jingbiao/ATM-Bench @ 78e826dc07 · arXiv 2603.01990 · 저자 전처리 기억(processed_memory — 시각·위치·도시·캡션) + 이메일(emails.json) · 크기 = 받은 원본 파일"
+  },
+  "atm_qstats": {
+   "num": "—",
+   "title": "문항 통계",
+   "status": "조회",
+   "goal": "문항의 답 유형, 그리고 근거가 몇 개·몇 종류·얼마나 긴 기간에 걸치는가.",
+   "setup": "HF Jingbiao/ATM-Bench @ 78e826dc07 · arXiv 2603.01990 · 문항 JSON(atm-bench.json · atm-bench-hard.json)의 qtype · evidence_ids · 근거 시각 = 기억의 timestamp"
+  },
+  "atm_samples": {
+   "num": "—",
+   "title": "문항 샘플",
+   "status": "조회",
+   "goal": "문항 하나의 질문·정답과 근거 기억의 원본·내용을 함께 본다.",
+   "setup": "HF Jingbiao/ATM-Bench @ 78e826dc07 · arXiv 2603.01990 · question · answer · notes · evidence_ids → 기억(사진·영상 원본은 화면에서 열림 · 이메일은 본문) + 저자 모델 캡션"
+  },
+  "atm_browser": {
+   "num": "—",
+   "title": "기억 브라우저",
+   "status": "조회",
+   "goal": "기억 하나를 골라 원본과 메타데이터·근거로 둔 문항을 본다.",
+   "setup": "HF Jingbiao/ATM-Bench @ 78e826dc07 · arXiv 2603.01990 · 이메일·사진·영상 11,034개 · 메타데이터 = 저자 전처리(시각·위치·태그·등장 대상·OCR)"
+  },
+  "oke_overview": {
+   "num": "—",
+   "title": "OmniKE-Bench 개요",
+   "status": "조회",
+   "goal": "OmniKE-Bench 데이터에 무엇이 있는지 한눈에 보고 각 탭으로 이동한다.",
+   "setup": "HF LHRLAB/KnowledgeClaw @ 1a0a369131 · arXiv 2611.24294(KnowledgeClaw) · 페르소나 10개의 실제 파일(텍스트·PDF·이미지·오디오·영상) 3,960개 + T5 갱신본 · 과제 T1~T6 1,829문항 · 채점은 모델 없이 · 파일마다 원래 라이선스 · 원본·문항 원문은 공개 주소에서 인증 링크가 있어야 열림"
+  },
+  "oke_comp": {
+   "num": "—",
+   "title": "파일 구성",
+   "status": "조회",
+   "goal": "페르소나마다 어떤 파일이 얼마나 있나 — 모달리티·용량·라이선스.",
+   "setup": "HF LHRLAB/KnowledgeClaw @ 1a0a369131 · arXiv 2611.24294(KnowledgeClaw) · release/CORPUS.json(평가 대상 파일) + corpus/<페르소나>/deltas(T5 갱신본) · 라이선스 = release/LICENSES.jsonl · 크기 = 받은 원본"
+  },
+  "oke_qstats": {
+   "num": "—",
+   "title": "문항 통계",
+   "status": "조회",
+   "goal": "과제마다 답 형식, 그리고 근거 파일이 몇 개·몇 종류인가.",
+   "setup": "HF LHRLAB/KnowledgeClaw @ 1a0a369131 · arXiv 2611.24294(KnowledgeClaw) · release/questions · gold/<과제>/<페르소나>.jsonl · 근거 = 질문이 가리키는 파일 + 정답 unit·dossier"
+  },
+  "oke_samples": {
+   "num": "—",
+   "title": "문항 샘플",
+   "status": "조회",
+   "goal": "문항 하나의 질문·정답과 근거 파일의 원본·텍스트를 함께 본다.",
+   "setup": "HF LHRLAB/KnowledgeClaw @ 1a0a369131 · arXiv 2611.24294(KnowledgeClaw) · question.text · gold answer·options·unit · 근거 파일 원본(PDF·이미지·오디오·영상은 화면에서 열림) + 저자 텍스트 투영(bridge) · PDF 첫 쪽 글"
+  },
+  "oke_browser": {
+   "num": "—",
+   "title": "파일 브라우저",
+   "status": "조회",
+   "goal": "파일 하나를 골라 원본과 라이선스·텍스트 투영·근거로 둔 문항을 본다.",
+   "setup": "HF LHRLAB/KnowledgeClaw @ 1a0a369131 · arXiv 2611.24294(KnowledgeClaw) · 평가 파일 + T5 갱신본 · 라이선스 = release/LICENSES.jsonl · 텍스트 투영 = bridge(이미지 설명 GPT · 오디오/영상 전사 MiMo)"
+  },
+  "exp05_report": {
+   "num": "05",
+   "title": "HippoCamp 재현",
+   "status": "완료",
+   "goal": "HippoCamp(arXiv 2604.01221) 터미널 에이전트를 오픈 웨이트 Qwen3.5-4B 로 풀셋에 돌리면 표 2 Terminal Agent 값 근처가 나오는가 (H1).",
+   "setup": "저자 agent/vllm_batch.py(prompt v1 · config0 · 20스텝 · temperature 0) · 도구 계층은 저자 Docker 이미지를 못 받아 HF 데이터로 재구현 · Qwen3.5-4B(vLLM · A100 1장 · 문맥 131,072) · 풀셋 581문항 r1 slurm 738122~738124 · 판정 Qwen3.5-9B(생각 끔 · 저자 evaluate.py · 746063)"
+  },
+  "exp04_report": {
+   "num": "04",
+   "title": "DocAtlas 재현",
+   "status": "완료 — NO-GO",
+   "goal": "DocAtlas(arXiv 2608.07527) 하네스를 오픈 웨이트 Qwen3.5-4B(학습 없음)로 MMLongBench-Doc 에 돌리면 논문 Table 1 값(Acc 61.0) ±3점 안에 드는가 (H1).",
+   "setup": "정책 Qwen3.5-4B(vLLM 0.34) · 보조 Qwen3.5-35B-A3B GPTQ-Int4(생각 끔) · 트리 35B-A3B --no-think(135/135 · 3문서 목차 없는 경로) · run_eval.sh 최적 설정 · 답 추출 35B-A3B · 규칙 채점 · slurm 745995~745998(4몫) · 수정 11 재평가 756557~756559·757184(4몫)"
+  },
+  "exp06_stage": {
+   "num": "06",
+   "title": "DocAtlas 약점 분석 — 라운드 1 · 2",
+   "status": "진행중",
+   "goal": "DocAtlas + Qwen3.5-4B(Exp 04 수정 11 재평가)의 오답을 처리 단계(찾기·읽기·보기·답하기)와 문항 속성으로 나눠, 전체 오답의 15% 이상을 차지하는 약점 후보를 고른다. 라운드 2 — 후보 L 의 찾기 오라클(근거 쪽 힌트) 상한을 같은 847문항 r4 기준선과 견준다.",
+   "setup": "CPU · 기록만 · _hub/runs/exp04_eval4b_r4/all · 스크립트 _research/06_docatlas_weakness/scripts/stage_breakdown.py · 라운드 2 GPU 760552~760555(_hub/runs/exp06_oracle_L · scripts/slurm_oracle.sh · 집계 scripts/oracle_compare.py)"
+  },
+  "vfig_demo": {
+   "num": "02",
+   "title": "VFIG-4B 데모 — 입력 그림 → SVG 코드 → 렌더",
+   "status": "진행중",
+   "goal": "공개 VFIG-4B 가 VFIG-Bench 그림을 실제로 어떤 SVG 로 바꾸는지 원본과 나란히 본다.",
+   "setup": "고정 시드 8장 · XunmeiLiu/VFIG-4B · 업스트림 프롬프트·탐욕 디코딩 · A100 1장 · 데이터 _research/site/export_vfig_demo.py"
+  },
+  "vfig_data": {
+   "num": "02",
+   "title": "VFIG 데이터 샘플",
+   "status": "완료",
+   "goal": "VFIG 학습·평가 데이터에 어떤 유형의 그림이 있는지 본다.",
+   "setup": "유형마다 고정 시드 4장 · _research/site/export_vfig_data.py"
+  },
+  "vfig_repro": {
+   "num": "02",
+   "title": "VFIG 재현 — VFIG-Bench",
+   "status": "진행중",
+   "goal": "공개 VFIG-4B 가 이 서버에서 논문 표 2 의 로컬 지표(SSIM·LPIPS·ViSim·Clean·Render)를 내는가.",
+   "setup": "추론 slurm 766214~766221(8몫 · _research/02_vfig_reproduce/scripts/slurm_infer.sh) · 평가 scripts/eval_local.py · _research/site/export_vfig_repro.py"
+  },
+  "omnisvg_pipe": {
+   "num": "09",
+   "title": "OmniSVG-4B 파이프라인 — 그림 → 토큰 → 경로",
+   "status": "완료",
+   "goal": "입력 그림이 어떤 단계를 거쳐 OmniSVG 토큰과 SVG 경로가 되는지, 샘플 하나를 토큰·경로 단위로 따라간다.",
+   "setup": "MMSVGBench image2svg 300장 · OmniSVG1.1_4B(HF 형식 변환) · vLLM · 시드 0 · _research/site/export_exp09_omnisvg.py"
+  },
+  "omnisvg_ana": {
+   "num": "09",
+   "title": "OmniSVG-4B 모델 분석 — 어디서 잘하고 못하나",
+   "status": "완료",
+   "goal": "MMSVGBench 300장에서 유형·생성 길이별로 정답과 얼마나 비슷하게 그리는지 항목 단위로 본다.",
+   "setup": "시드 0·1 · 지표 DINO·LPIPS·MSE·SSIM·CLIP(×100) · 기준 논문 표 1 «OmniSVG-4B (SFT)» · _research/site/export_exp09_omnisvg.py"
+  },
+  "vfig_pipe": {
+   "num": "02",
+   "title": "VFIG-4B 파이프라인 — 그림 크기 → 토큰 → SVG 요소",
+   "status": "진행중",
+   "goal": "입력 크기가 이미지 토큰·출력 길이로 어떻게 이어지고, 출력 SVG 가 어떤 요소 순서로 그려지는지 데모 8장으로 본다.",
+   "setup": "XunmeiLiu/VFIG-4B · 데모 8장(로그인 노드 A100 추론) · 이미지 토큰은 실제 프로세서로 측정 · _research/site/export_vfig_model.py"
+  },
+  "vfig_ana": {
+   "num": "02",
+   "title": "VFIG-4B 모델 분석 — 데모 8장",
+   "status": "진행중",
+   "goal": "그림마다 정답과 얼마나 비슷하게 그렸는지와 출력 구성을 본다. 397장 분석은 추론·평가가 끝난 뒤.",
+   "setup": "데모 8장 · 지표 DINO·LPIPS·MSE·SSIM·CLIP(×100 · OmniSVG 탭과 같은 정의) · _research/site/export_vfig_model.py"
+  },
+  "vfig_t1": {
+   "num": "02",
+   "title": "VFIG 표 1 지표 — 수치가 뜻하는 그림",
+   "status": "완료",
+   "goal": "표 1 의 SC·EC·Clean·PD 가 무엇을 세고, 값 30·40·…이면 그림이 어떤 모습인지 본다.",
+   "setup": "QijiaHe/VFIG-Data @b81dc99b(Complex 60,034 · Shapes 6,545) 정답 SVG · 셈 = VFIG 공식 eval/code_cleanliness.py · 토큰 = VFIG-4B 토크나이저 · 예시 random.Random(0) 3장씩 · _research/site/export_vfig_t1.py"
+  },
+  "vfig_t2": {
+   "num": "02",
+   "title": "VFIG 표 2 지표 — 수치가 뜻하는 출력",
+   "status": "진행중",
+   "goal": "표 2 의 SSIM·LPIPS·ViSim·판정 점수가 무엇을 재고, 수치마다 정답과 출력이 어떻게 다른지 샘플로 본다.",
+   "setup": "VFIG-Bench 397장 · XunmeiLiu/VFIG-4B 추론(HF transformers · 탐욕 · 최대 8,192 · 로그인 노드 잡 766214~766221) · 지표 = VFig 업스트림 eval_metrics_gemini_gpt_white.py 와 같게 · 판정 = Qwen3.5-35B-A3B-GPTQ-Int4(같은 프롬프트 · 생각 끔 · 온도 0) · _research/site/export_vfig_t2.py → data/vfig_t2.json · mlvgpu13 별도 실행본(vLLM · 판정 Qwen3-VL-8B)은 data/vfig_t2_mlvgpu13.json 에 보존"
+  },
+  "vfig_weak": {
+   "num": "02",
+   "title": "VFIG-4B 약점 분석 — 어떤 그림에서 못하나",
+   "goal": "VFIG-Bench 397장을 정답 SVG 난이도 축(도형·글·화살표 수·코드 길이·비율·크기·출처)으로 나눠, 구간별로 렌더·지표·글자 재현율·요소 수 비·판정 점수가 어떻게 달라지는지 본다.",
+   "setup": "mlvgpu13 VFIG-4B 추론(vLLM · 탐욕 · 최대 8,192) · 지표 = 업스트림 계산 · 요소 셈 = VFIG 공식 count_svg_primitives(+화살표는 CSS 클래스 marker 포함) · _research/02_vfig_reproduce/scripts/weakness_slices.py → data/vfig_weak.json",
+   "status": "분석"
+  },
+  "vfig_lit": {
+   "num": "02",
+   "title": "image→SVG 문헌·디벨롭 방향 — 대표 벤치·기존 논문의 발전 방향·VFIG 디벨롭 후보",
+   "goal": "image→SVG 문헌 35편·벤치 14종을 방향(모델 내부·데이터·RL 보상·벤치·기타)별로 보고, VFIG-4B 약점 분석과 묶은 디벨롭 방향 후보의 우선순위를 본다.",
+   "setup": "문헌 조사(arXiv API·웹 검색·Semantic Scholar 등 검색 21회 · 채택 35 · 제외 56) _research/02_vfig_reproduce/lit/ → export_vfig_lit.py → data/vfig_lit.json · 해설 weakness_directions.md",
+   "status": "분석"
+  },
+  "exp10_stage": {
+   "num": "10",
+   "title": "HippoCamp 약점 분석 — 라운드 1",
+   "status": "진행중",
+   "goal": "Exp 05 r1(Qwen3.5-4B 터미널 에이전트)의 581문항을 처리 단계(찾기·열기·답하기)와 문항 속성으로 나눠, 전체 오답의 15% 이상을 차지하는 약점 후보와 Acc 가 전체보다 확실히 높은 강점 속성을 고른다.",
+   "setup": "CPU · 기록만 · 입력 _research/05_hippocamp_reproduce/runs/r1 · 문항 속성 Exp 07 question_analysis.csv · 스크립트 _research/10_hippocamp_weakness/scripts/stage_breakdown.py"
+  },
+  "vfig_rl_step": {
+   "num": "02",
+   "title": "VFIG RL(GRPO) 한 스텝 — 노드별 모델 · 입출력 · shape",
+   "status": "진행중",
+   "goal": "RL 한 스텝 안에서 생성 → 보상 → 기존 확률 · 참조 확률 → 이점 → 갱신이 어떤 모델로 무엇을 받아 무엇을 내는지 텐서 모양까지 본다.",
+   "setup": "설정 _research/02_vfig_reproduce/configs/rl_grpo_qwen3vl4b.sh · verl 기본값 · 모델 config VFIG-4B-SFT · 실측 RL 스모크 794287 step 1 · _research/site/export_vfig_rl_step.py"
+  },
+  "vfig_rl_ckpt": {
+   "num": "02",
+   "title": "VFIG 기준선 RL 체크포인트 곡선 — VFIG-Bench · OOD",
+   "status": "진행중",
+   "goal": "기준선 GRPO RL 이 스텝을 거치며 공개 VFIG-4B(저자 SFT+RL) 점수에 닿는가 — 학습 분포(VFIG-Bench)와 분포 밖(VFIG-Bench-OOD) 둘 다.",
+   "setup": "학습 rl_s80_g8(805245~) · 평가 _research/02_vfig_reproduce/scripts/slurm_eval_rl_ckpt.sh(SET=bench|ood) · 집계 rl_ckpt_summary.py · _research/site/export_vfig_rl_ckpt.py"
+  },
+  "vfig_rl_fail": {
+   "num": "02",
+   "title": "VFIG 기준선 RL 실패 유형 — 샘플 단위",
+   "status": "진행중",
+   "goal": "최신 체크포인트가 어떤 그림에서 어떤 방식(잘림·문법·저점수)으로 실패하는지 장 단위로 센다.",
+   "setup": "_research/02_vfig_reproduce/scripts/ckpt_failure_types.py · _research/site/export_vfig_rl_ckpt.py"
+  },
+  "vfig_fail": {
+   "num": "12",
+   "title": "VFIG 실패 유형 — 장마다 무엇을 틀리고 점수를 얼마나 깎나",
+   "goal": "공개 VFIG-4B 의 VFIG-Bench 397장 출력을 하나의 기준 지표(심사 점수 · 렌더 실패 0)로 매기고, 장마다 실패 유형(F1~F7)을 붙여 유형별 손실 몫을 센다. 정답·출력을 나란히 보고 사람 태그(주된 실패 · 도울 쪼개기)를 단다.",
+   "setup": "mlvgpu13 · 출력 = _hub/runs/02_vfig_t2/vfig4b(vLLM 탐욕 · 최대 8,192) · 심사 Qwen3.5-35B-A3B-GPTQ-Int4(업스트림 프롬프트 · 온도 0 · 생각 끔) · 규칙 지표 12_vfig_failure_analysis/scripts/fail_metrics.py → fail_table.py → data/vfig_fail.json",
+   "status": "분석"
+  },
+  "vfig_ps3": {
+   "num": "12",
+   "title": "VFIG 계획 먼저 탐침(P-S3) — 정답 계획을 주면 연결이 맞아지나",
+   "goal": "1단계에서 고른 S3(계획 먼저)를 학습 없이 상한으로 시험한다 — 정답 SVG 에서 뽑은 노드 글자 라벨 목록과 «A → B» 연결 줄을 프롬프트 뒤에 덧붙여 397장을 다시 생성하고, F4 장의 연결 F1 과 나머지 장의 종합을 기준선·같은 세션 기준선과 비교한다.",
+   "setup": "mlvgpu13 · 공개 VFIG-4B · vLLM 0.24 탐욕(최대 8,192 · 기준선과 같은 설정) · 계획 12_vfig_failure_analysis/scripts/ps3_plan.py · 생성 ps3_infer.py · 바탕 모델 Qwen3-VL-4B-Instruct 로 같은 두 프롬프트 · 심사 Qwen3.5-35B-A3B-GPTQ-Int4 · 비교 ps3_compare.py → data/vfig_ps3.json",
+   "status": "분석"
+  },
+  "slide2svg": {
+   "num": "02",
+   "title": "Slide2SVG 데이터 샘플",
+   "status": "완료",
+   "goal": "Slide2SVG 에 어떤 유형의 그림과 정답 SVG 가 있는지 본다.",
+   "setup": "테스트 225장 · 고정 시드 12장 · _research/site/export_slide2svg.py"
+  }
+ },
+ "footMeta": "데이터 생성 2026-11-28 13:47",
+ "papers": [
+  {
+   "id": "dci",
+   "name": "DCI",
+   "arxiv": "2605.05242",
+   "full": "Beyond Semantic Similarity: Rethinking Retrieval for Agentic Search via Direct Corpus Interaction",
+   "groups": [
+    "g_viz",
+    "g_pipe",
+    "g_perf",
+    "g_slice",
+    "g_report",
+    "g_repeat"
+   ]
+  },
+  {
+   "id": "hippocamp",
+   "name": "HippoCamp",
+   "arxiv": "2604.01221",
+   "full": "HippoCamp: Benchmarking Contextual Agents on Personal Computers",
+   "groups": [
+    "g_hc_overview",
+    "g_hc_files",
+    "g_hc_q",
+    "g_hc_samples",
+    "g_hc_browser",
+    "g_atm_overview",
+    "g_atm_comp",
+    "g_atm_qstats",
+    "g_atm_samples",
+    "g_atm_browser",
+    "g_oke_overview",
+    "g_oke_comp",
+    "g_oke_qstats",
+    "g_oke_samples",
+    "g_oke_browser",
+    "g_hc_stage0",
+    "g_hc10",
+    "g_hc05"
+   ]
+  },
+  {
+   "id": "docatlas",
+   "name": "DocAtlas",
+   "arxiv": "2608.07527",
+   "full": "DocAtlas: Long-Document Understanding as Mutable-State Interaction",
+   "groups": [
+    "g_da04",
+    "g_da06"
+   ]
+  },
+  {
+   "id": "vfig",
+   "name": "VFIG",
+   "arxiv": "2603.24575",
+   "full": "VFIG: Vectorizing Complex Diagrams in SVG with Vision-Language Models",
+   "groups": [
+    "g_vfig_data",
+    "g_slide2svg",
+    "g_vfig",
+    "g_vfig_t1",
+    "g_vfig_t2",
+    "g_pipe_vfig",
+    "g_ana_vfig",
+    "g_vfig02",
+    "g_vfig_rl_ckpt",
+    "g_vfig_rl_fail",
+    "g_vfig_fail",
+    "g_vfig_ps3",
+    "g_vfig_weak",
+    "g_vfig_lit",
+    "g_pipe_vfig_rl"
+   ]
+  },
+  {
+   "id": "ir4rl",
+   "name": "IR4RL",
+   "arxiv": "2609.34587",
+   "full": "Reinforcement Learning from Intermediate Renders for Image-to-Code",
+   "groups": [
+    "g_pipe_omnisvg",
+    "g_ana_omnisvg"
+   ]
+  }
+ ]
+}

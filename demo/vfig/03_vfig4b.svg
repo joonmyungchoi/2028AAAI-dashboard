@@ -1,0 +1,197 @@
+<svg width="800" height="1600" viewBox="0 0 800 1600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Arrowhead Marker -->
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000000" />
+    </marker>
+    <!-- Dashed Arrowhead Marker -->
+    <marker id="arrow-dashed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <style>
+    .text-base { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #000000; text-anchor: middle; }
+    .text-bold { font-weight: bold; }
+    .text-title { font-size: 24px; }
+    .text-task { font-size: 24px; }
+    .box-rect { stroke: #000000; stroke-width: 1.5; }
+    .task-bg { fill: #D0D5E8; }
+    .conn-line { stroke: #000000; stroke-width: 2; fill: none; }
+    .conn-dashed { stroke: #000000; stroke-width: 2; fill: none; stroke-dasharray: 8,5; }
+  </style>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- ==================== COLUMN 1 (Left) ==================== -->
+  <g id="col1">
+    <!-- Header -->
+    <text x="150" y="40" class="text-base text-title">EN &#8594; TCY</text>
+    
+    <!-- Box 1 -->
+    <rect x="50" y="70" width="200" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="150" y="100" class="text-base">pre-trained</text>
+    <text x="150" y="125" class="text-base text-bold">IndicBARTSS</text>
+
+    <!-- Box 2 -->
+    <rect x="50" y="560" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="150" y="590" class="text-base">training</text>
+    <text x="150" y="615" class="text-base text-bold">backtranslated</text>
+    <text x="150" y="640" class="text-base text-bold">EN-TCY</text>
+
+    <!-- Box 3 -->
+    <rect x="50" y="980" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="150" y="1110" class="text-base">training</text>
+    <text x="150" y="1135" class="text-base text-bold">TCYnoised-TCY</text>
+
+    <!-- Box 4 -->
+    <rect x="50" y="1300" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="150" y="1330" class="text-base">fine-tuning</text>
+    <text x="150" y="1355" class="text-base text-bold">backtranslated</text>
+    <text x="150" y="1380" class="text-base text-bold">EN-TCY</text>
+
+    <!-- Footer -->
+    <rect x="50" y="1450" width="200" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="150" y="1500" class="text-base text-bold">EN-TCY model</text>
+  </g>
+
+  <!-- ==================== COLUMN 2 (Center) ==================== -->
+  <g id="col2">
+    <!-- Header -->
+    <text x="400" y="40" class="text-base text-title">monolingual</text>
+    <text x="400" y="65" class="text-base text-title">TCY</text>
+
+    <!-- Box 1 -->
+    <rect x="290" y="70" width="220" height="100" rx="10" fill="#E9ECEF" class="box-rect" />
+    <text x="400" y="100" class="text-base">monolingual</text>
+    <text x="400" y="125" class="text-base text-bold">TCY</text>
+
+    <!-- Box 2 -->
+    <rect x="260" y="430" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="360" y="460" class="text-base">generating</text>
+    <text x="360" y="485" class="text-base text-bold">TCY-EN pairs</text>
+
+    <!-- Box 3 -->
+    <rect x="260" y="1300" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="360" y="1500" class="text-base">generating</text>
+    <text x="360" y="1525" class="text-base text-bold">TCY-EN pairs</text>
+
+    <!-- Footer -->
+    <rect x="290" y="1450" width="220" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="400" y="1500" class="text-base text-bold">TCY-EN pairs</text>
+  </g>
+
+  <!-- ==================== COLUMN 3 (Right) ==================== -->
+  <g id="col3">
+    <!-- Header -->
+    <text x="650" y="40" class="text-base text-title">TCY &#8594; EN</text>
+
+    <!-- Box 1 -->
+    <rect x="540" y="70" width="200" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="640" y="100" class="text-base">pre-trained</text>
+    <text x="640" y="125" class="text-base text-bold">IndicBARTSS</text>
+
+    <!-- Box 2 -->
+    <rect x="540" y="240" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="640" y="270" class="text-base">training</text>
+    <text x="640" y="295" class="text-base text-bold">KN-EN</text>
+
+    <!-- Box 3 -->
+    <rect x="540" y="430" width="200" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="640" y="460" class="text-base">base model</text>
+    <text x="640" y="485" class="text-base text-bold">TCY-EN</text>
+
+    <!-- Box 4 -->
+    <rect x="540" y="560" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="640" y="590" class="text-base">training</text>
+    <text x="640" y="615" class="text-base text-bold">backtranslated</text>
+    <text x="640" y="640" class="text-base text-bold">TCY-EN</text>
+
+    <!-- Box 5 -->
+    <rect x="540" y="980" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="640" y="1010" class="text-base">training</text>
+    <text x="640" y="1035" class="text-base text-bold">KN-KNnoised</text>
+
+    <!-- Box 6 -->
+    <rect x="540" y="1180" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="640" y="1130" class="text-base">training</text>
+    <text x="640" y="1155" class="text-base text-bold">TCY-TCYnoised</text>
+
+    <!-- Box 7 -->
+    <rect x="540" y="1300" width="200" height="100" rx="10" fill="#FFF2CC" class="box-rect" />
+    <text x="640" y="1330" class="text-base">fine-tuning</text>
+    <text x="640" y="1355" class="text-base text-bold">backtranslated</text>
+    <text x="640" y="1380" class="text-base text-bold">TCY-EN</text>
+
+    <!-- Footer -->
+    <rect x="540" y="1450" width="200" height="100" rx="10" fill="#F4DCD8" class="box-rect" />
+    <text x="640" y="1500" class="text-base text-bold">TCY-EN model</text>
+  </g>
+
+  <!-- ==================== TASK BARS ==================== -->
+  <!-- Task 1 -->
+  <rect x="20" y="210" width="760" height="120" rx="10" class="task-bg" />
+  <text x="400" y="285" class="text-base text-task">Task 1</text>
+
+  <!-- Task 2 -->
+  <rect x="20" y="530" width="760" height="120" rx="10" class="task-bg" />
+  <text x="400" y="605" class="text-base text-task">Task 2</text>
+
+  <!-- Task 3 -->
+  <rect x="20" y="710" width="760" height="120" rx="10" class="task-bg" />
+  <text x="400" y="785" class="text-base text-task">Task 3</text>
+
+  <!-- Task 4 -->
+  <rect x="20" y="930" width="760" height="120" rx="10" class="task-bg" />
+  <text x="400" y="1005" class="text-base text-task">Task 4</text>
+
+  <!-- Task 5 -->
+  <rect x="20" y="1250" width="760" height="120" rx="10" class="task-bg" />
+  <text x="400" y="1325" class="text-base text-task">Task 5</text>
+
+  <!-- ==================== CONNECTIONS ==================== -->
+
+  <!-- Task 1 Connections -->
+  <!-- EN -> Backtranslated -->
+  <line x1="150" y1="170" x2="150" y2="560" class="conn-line" marker-end="url(#arrow)" />
+  <!-- Monolingual -> Generating -->
+  <line x1="400" y1="170" x2="400" y2="430" class="conn-dashed" marker-end="url(#arrow-dashed)" />
+  <!-- Pre-trained -> Training KN-EN -->
+  <line x1="640" y1="170" x2="640" y2="240" class="conn-line" marker-end="url(#arrow)" />
+  <!-- Training KN-EN -> Base Model -->
+  <line x1="640" y1="340" x2="640" y2="430" class="conn-line" marker-end="url(#arrow)" />
+
+  <!-- Task 2 Connections -->
+  <!-- Base Model -> Generating -->
+  <line x1="540" y1="480" x2="460" y2="480" class="conn-dashed" marker-end="url(#arrow-dashed)" />
+  <!-- Generating -> Backtranslated EN-TCY -->
+  <line x1="360" y1="530" x2="260" y2="560" class="conn-dashed" marker-end="url(#arrow-dashed)" />
+
+  <!-- Task 3 Connections -->
+  <!-- Backtranslated EN-TCY -> EN-KN -->
+  <line x1="150" y1="660" x2="150" y2="710" class="conn-line" marker-end="url(#arrow)" />
+  <!-- Backtranslated TCY-EN -> KN-EN -->
+  <line x1="640" y1="660" x2="640" y2="710" class="conn-line" marker-end="url(#arrow)" />
+  <!-- EN-KN -> KNnoised-KN -->
+  <line x1="150" y1="810" x2="150" y2="980" class="conn-line" marker-end="url(#arrow)" />
+  <!-- KN-EN -> KN-KNnoised -->
+  <line x1="640" y1="810" x2="640" y2="980" class="conn-line" marker-end="url(#arrow)" />
+
+  <!-- Task 4 Connections -->
+  <!-- TCYnoised-TCY -> TCYnoised-TCY -->
+  <line x1="150" y1="1080" x2="150" y2="1180" class="conn-line" marker-end="url(#arrow)" />
+  <!-- TCY-KNnoised -> TCY-TCYnoised -->
+  <line x1="640" y1="1080" x2="640" y2="1180" class="conn-line" marker-end="url(#arrow)" />
+
+  <!-- Task 5 Connections -->
+  <!-- Backtranslated EN-TCY -> Generating -->
+  <line x1="150" y1="1400" x2="150" y2="1450" class="conn-line" marker-end="url(#arrow)" />
+  <!-- Backtranslated TCY-EN -> Generating -->
+  <line x1="640" y1="1400" x2="640" y2="1450" class="conn-line" marker-end="url(#arrow)" />
+  <!-- Generating -> EN-TCY Model -->
+  <line x1="360" y1="1450" x2="260" y2="1450" class="conn-dashed" marker-end="url(#arrow-dashed)" />
+  <!-- Generating -> TCY-EN Model -->
+  <line x1="360" y1="1450" x2="540" y2="1450" class="conn-dashed" marker-end="url(#arrow-dashed)" />
+
+</svg>

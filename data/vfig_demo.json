@@ -1,0 +1,103 @@
+{
+ "set": "vfig_bench_400",
+ "n_pool": 397,
+ "seed": 0,
+ "rows": [
+  {
+   "i": 0,
+   "orig": "demo/vfig/00_orig.png",
+   "w": 500,
+   "h": 450,
+   "svg": "demo/vfig/00_vfig4b.svg",
+   "svg_bytes": 2394,
+   "new_tokens": 1015,
+   "sec": 72.28,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 1,
+   "orig": "demo/vfig/01_orig.png",
+   "w": 720,
+   "h": 480,
+   "svg": "demo/vfig/01_vfig4b.svg",
+   "svg_bytes": 3513,
+   "new_tokens": 1368,
+   "sec": 89.29,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 2,
+   "orig": "demo/vfig/02_orig.png",
+   "w": 850,
+   "h": 420,
+   "svg": "demo/vfig/02_vfig4b.svg",
+   "svg_bytes": 5342,
+   "new_tokens": 2196,
+   "sec": 146.67,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 3,
+   "orig": "demo/vfig/03_orig.png",
+   "w": 500,
+   "h": 1050,
+   "svg": "demo/vfig/03_vfig4b.svg",
+   "svg_bytes": 9306,
+   "new_tokens": 3810,
+   "sec": 229.02,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 4,
+   "orig": "demo/vfig/04_orig.png",
+   "w": 850,
+   "h": 220,
+   "svg": "demo/vfig/04_vfig4b.svg",
+   "svg_bytes": 2651,
+   "new_tokens": 1164,
+   "sec": 77.17,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 5,
+   "orig": "demo/vfig/05_orig.png",
+   "w": 1200,
+   "h": 220,
+   "svg": "demo/vfig/05_vfig4b.svg",
+   "svg_bytes": 6151,
+   "new_tokens": 2722,
+   "sec": 158.69,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 6,
+   "orig": "demo/vfig/06_orig.png",
+   "w": 1000,
+   "h": 600,
+   "svg": "demo/vfig/06_vfig4b.svg",
+   "svg_bytes": 8497,
+   "new_tokens": 3546,
+   "sec": 237.52,
+   "hit_max": false,
+   "done": true
+  },
+  {
+   "i": 7,
+   "orig": "demo/vfig/07_orig.png",
+   "w": 1200,
+   "h": 500,
+   "svg": "demo/vfig/07_vfig4b.svg",
+   "svg_bytes": 13395,
+   "new_tokens": 5711,
+   "sec": 340.46,
+   "hit_max": false,
+   "done": true
+  }
+ ]
+}
